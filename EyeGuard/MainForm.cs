@@ -55,7 +55,6 @@ namespace EyeGuard
 			{
 				settingForm.ShowDialog(this);
 				settingForm.Close();
-				settingForm.Dispose();
 			}
 		}
 
@@ -74,7 +73,6 @@ namespace EyeGuard
 			{
 				aboutForm.ShowDialog(this);
 				aboutForm.Close();
-				aboutForm.Dispose();
 			}
 		}
 
@@ -149,7 +147,6 @@ namespace EyeGuard
 			{
 				notifyForm.ShowDialog(this);
 				notifyForm.Close();
-				notifyForm.Dispose();
 			}
 		}
 

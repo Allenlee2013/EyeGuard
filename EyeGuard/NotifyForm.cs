@@ -35,7 +35,7 @@ namespace EyeGuard
 
 		private void NotifyForm_Load(object sender, EventArgs e)
 		{
-			BlockInput(true);
+			NativeMethods.BlockInput(true);
 
 			relaxTimer.Tick += new EventHandler(TimerEventProcessor);
 			relaxTimer.Interval = 1000;
@@ -49,11 +49,14 @@ namespace EyeGuard
 				relaxTimer.Stop();
 				this.Close();
 
-				BlockInput(false);
+				NativeMethods.BlockInput(false);
 			}
 		}
+	}
 
+	internal static class NativeMethods
+	{
 		[System.Runtime.InteropServices.DllImport("user32.dll")]
-		private static extern bool BlockInput(bool block);
+		internal static extern bool BlockInput(bool block);
 	}
 }
