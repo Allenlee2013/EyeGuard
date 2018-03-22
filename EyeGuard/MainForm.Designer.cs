@@ -28,93 +28,111 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.setting_btn = new System.Windows.Forms.Button();
-            this.relax_button = new System.Windows.Forms.Button();
-            this.disable_button = new System.Windows.Forms.Button();
-            this.about_button = new System.Windows.Forms.Button();
-            this.SuspendLayout();
-            // 
-            // setting_btn
-            // 
-            this.setting_btn.BackColor = System.Drawing.Color.Transparent;
-            this.setting_btn.FlatAppearance.BorderSize = 0;
-            this.setting_btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.setting_btn.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.setting_btn.Location = new System.Drawing.Point(685, 8);
-            this.setting_btn.Name = "setting_btn";
-            this.setting_btn.Size = new System.Drawing.Size(37, 23);
-            this.setting_btn.TabIndex = 0;
-            this.setting_btn.Text = "设置";
-            this.setting_btn.UseVisualStyleBackColor = false;
-            this.setting_btn.Click += new System.EventHandler(this.setting_btn_Click);
-            // 
-            // relax_button
-            // 
-            this.relax_button.BackColor = System.Drawing.Color.Transparent;
-            this.relax_button.FlatAppearance.BorderSize = 0;
-            this.relax_button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.relax_button.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.relax_button.Location = new System.Drawing.Point(685, 37);
-            this.relax_button.Name = "relax_button";
-            this.relax_button.Size = new System.Drawing.Size(37, 23);
-            this.relax_button.TabIndex = 1;
-            this.relax_button.Text = "休息";
-            this.relax_button.UseVisualStyleBackColor = false;
-            // 
-            // disable_button
-            // 
-            this.disable_button.BackColor = System.Drawing.Color.Transparent;
-            this.disable_button.FlatAppearance.BorderSize = 0;
-            this.disable_button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.disable_button.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.disable_button.Location = new System.Drawing.Point(685, 66);
-            this.disable_button.Name = "disable_button";
-            this.disable_button.Size = new System.Drawing.Size(37, 23);
-            this.disable_button.TabIndex = 2;
-            this.disable_button.Text = "暂停";
-            this.disable_button.UseVisualStyleBackColor = false;
-            this.disable_button.Click += new System.EventHandler(this.disable_button_Click);
-            // 
-            // about_button
-            // 
-            this.about_button.BackColor = System.Drawing.Color.Transparent;
-            this.about_button.FlatAppearance.BorderSize = 0;
-            this.about_button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.about_button.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.about_button.Location = new System.Drawing.Point(685, 95);
-            this.about_button.Name = "about_button";
-            this.about_button.Size = new System.Drawing.Size(37, 23);
-            this.about_button.TabIndex = 3;
-            this.about_button.Text = "关于";
-            this.about_button.UseVisualStyleBackColor = false;
-            this.about_button.Click += new System.EventHandler(this.about_button_Click);
-            // 
-            // MainForm
-            // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackgroundImage = global::EyeGuard.Properties.Resources.前进;
-            this.ClientSize = new System.Drawing.Size(725, 901);
-            this.Controls.Add(this.about_button);
-            this.Controls.Add(this.disable_button);
-            this.Controls.Add(this.relax_button);
-            this.Controls.Add(this.setting_btn);
-            this.Cursor = System.Windows.Forms.Cursors.Default;
-            this.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.MaximizeBox = false;
-            this.Name = "MainForm";
-            this.Text = "EyeGuard！路还很长，休息会儿，再出发~";
-            this.ResumeLayout(false);
+			this.components = new System.ComponentModel.Container();
+			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
+			this.SettingButton = new System.Windows.Forms.Button();
+			this.RelaxButton = new System.Windows.Forms.Button();
+			this.DisableButton = new System.Windows.Forms.Button();
+			this.AboutButton = new System.Windows.Forms.Button();
+			this.EyeGuardIcon = new System.Windows.Forms.NotifyIcon(this.components);
+			this.SuspendLayout();
+			// 
+			// SettingButton
+			// 
+			this.SettingButton.BackColor = System.Drawing.Color.Transparent;
+			this.SettingButton.FlatAppearance.BorderSize = 0;
+			this.SettingButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.SettingButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.SettingButton.Location = new System.Drawing.Point(685, 8);
+			this.SettingButton.Name = "SettingButton";
+			this.SettingButton.Size = new System.Drawing.Size(37, 23);
+			this.SettingButton.TabIndex = 0;
+			this.SettingButton.Text = "设置";
+			this.SettingButton.UseVisualStyleBackColor = false;
+			this.SettingButton.Click += new System.EventHandler(this.SettingButton_Click);
+			// 
+			// RelaxButton
+			// 
+			this.RelaxButton.BackColor = System.Drawing.Color.Transparent;
+			this.RelaxButton.FlatAppearance.BorderSize = 0;
+			this.RelaxButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.RelaxButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.RelaxButton.Location = new System.Drawing.Point(685, 37);
+			this.RelaxButton.Name = "RelaxButton";
+			this.RelaxButton.Size = new System.Drawing.Size(37, 23);
+			this.RelaxButton.TabIndex = 1;
+			this.RelaxButton.Text = "休息";
+			this.RelaxButton.UseVisualStyleBackColor = false;
+			this.RelaxButton.Click += new System.EventHandler(this.RelaxButton_Click);
+			// 
+			// DisableButton
+			// 
+			this.DisableButton.BackColor = System.Drawing.Color.Transparent;
+			this.DisableButton.FlatAppearance.BorderSize = 0;
+			this.DisableButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.DisableButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.DisableButton.Location = new System.Drawing.Point(685, 66);
+			this.DisableButton.Name = "DisableButton";
+			this.DisableButton.Size = new System.Drawing.Size(37, 23);
+			this.DisableButton.TabIndex = 2;
+			this.DisableButton.Text = "暂停";
+			this.DisableButton.UseVisualStyleBackColor = false;
+			this.DisableButton.Click += new System.EventHandler(this.DisableButton_Click);
+			// 
+			// AboutButton
+			// 
+			this.AboutButton.BackColor = System.Drawing.Color.Transparent;
+			this.AboutButton.FlatAppearance.BorderSize = 0;
+			this.AboutButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.AboutButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.AboutButton.Location = new System.Drawing.Point(685, 95);
+			this.AboutButton.Name = "AboutButton";
+			this.AboutButton.Size = new System.Drawing.Size(37, 23);
+			this.AboutButton.TabIndex = 3;
+			this.AboutButton.Text = "关于";
+			this.AboutButton.UseVisualStyleBackColor = false;
+			this.AboutButton.Click += new System.EventHandler(this.AboutButton_Click);
+			// 
+			// EyeGuardIcon
+			// 
+			this.EyeGuardIcon.Icon = ((System.Drawing.Icon)(resources.GetObject("EyeGuardIcon.Icon")));
+			this.EyeGuardIcon.Text = "EyeGuard";
+			this.EyeGuardIcon.Visible = true;
+			this.EyeGuardIcon.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.EyeGuardIcon_MouseDoubleClick);
+			// 
+			// MainForm
+			// 
+			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
+			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.BackgroundImage = global::EyeGuard.Properties.Resources.go_ahead;
+			this.ClientSize = new System.Drawing.Size(725, 900);
+			this.Controls.Add(this.AboutButton);
+			this.Controls.Add(this.DisableButton);
+			this.Controls.Add(this.RelaxButton);
+			this.Controls.Add(this.SettingButton);
+			this.Cursor = System.Windows.Forms.Cursors.Default;
+			this.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+			this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+			this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+			this.MaximizeBox = false;
+			this.Name = "MainForm";
+			this.ShowInTaskbar = false;
+			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+			this.Text = "EyeGuard！路还很长，歇会儿，再出发~";
+			this.WindowState = System.Windows.Forms.FormWindowState.Minimized;
+			this.Load += new System.EventHandler(this.MainForm_Load);
+			this.SizeChanged += new System.EventHandler(this.MainForm_SizeChanged);
+			this.ResumeLayout(false);
 
         }
 
         #endregion
-        private System.Windows.Forms.Button setting_btn;
-        private System.Windows.Forms.Button relax_button;
-        private System.Windows.Forms.Button disable_button;
-        private System.Windows.Forms.Button about_button;
-    }
+        private System.Windows.Forms.Button SettingButton;
+        private System.Windows.Forms.Button RelaxButton;
+        private System.Windows.Forms.Button DisableButton;
+        private System.Windows.Forms.Button AboutButton;
+		private System.Windows.Forms.NotifyIcon EyeGuardIcon;
+	}
 }
 

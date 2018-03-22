@@ -10,71 +10,168 @@ using System.Windows.Forms;
 
 namespace EyeGuard
 {
-    public partial class MainForm : Form
-    {
-        private bool disable_flag;
+	public partial class MainForm : Form
+	{
+		private bool disableFlag;
+		private int relaxTime;
+		private int workingTime;
+		private int dailyLimitTime;
+		private Timer notifyTimer;
+		private static string[] disableBtnTextes = { "暂停", "恢复" };
 
-        public MainForm()
-        {
-            InitializeComponent();
+		public MainForm()
+		{
+			InitializeComponent();
+		}
 
-            disable_flag = false;
-            set_disable_btn_text();
-        }
+		private void MainForm_Load(object sender, EventArgs e)
+		{
+			disableFlag = false;
+			SetDisableBtnText();
 
-        private void set_disable_btn_text()
-        {
-            string[] textes = { "暂停", "恢复" };
-            var idx = Convert.ToInt16(disable_flag);
-            disable_button.Text = textes[idx];
-        }
+			LoadSetting();
 
-        private void enable()
-        {
-        }
+			// start the notify timer
+			notifyTimer = new Timer();
+			notifyTimer.Tick += new EventHandler(TimerEventProcessor);
+			notifyTimer.Interval = workingTime;
+			notifyTimer.Start();
+		}
 
-        private void disable()
-        {
-        }
+		private void SetDisableBtnText()
+		{
+			DisableButton.Text = GetDisableBtnText();
+		}
 
-        private void toggle_disable_btn()
-        {
-            disable_flag = !disable_flag;
-            set_disable_btn_text();
+		private string GetDisableBtnText()
+		{
+			var idx = Convert.ToInt16(disableFlag);
+			return disableBtnTextes[idx];
+		}
 
-            if (disable_flag)
-            {
-                disable();
-            } else
-            {
-                enable();
-            }
-        }
+		private void SettingButton_Click(object sender, EventArgs e)
+		{
+			var settingForm = new SettingForm(this)
+			{
+				StartPosition = FormStartPosition.CenterParent
+			};
+			settingForm.ShowDialog(this);
+		}
 
-        private void timer1_Tick(object sender, EventArgs e)
-        {
-            //MessageBox.Show("time's up!!!");
-        }
+		private void RelaxButton_Click(object sender, EventArgs e)
+		{
+			if (MessageBox.Show("立即休息？", "休息", 
+				MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+			{
+				OnTimerEvent();
+			}
+		}
 
-        private void setting_btn_Click(object sender, EventArgs e)
-        {
-            var f2 = new Form();
-            f2.ShowDialog(this);
-        }
+		private void AboutButton_Click(object sender, EventArgs e)
+		{
+			var aboutForm = new AboutForm
+			{
+				StartPosition = FormStartPosition.CenterParent
+			};
+			aboutForm.ShowDialog(this);
+		}
 
-        private void about_button_Click(object sender, EventArgs e)
-        {
-            const string brief = "定时提醒休息，保护视力势在必行！";
-            const string version = "v0.1";
-            const string author = "somebody";
-            string message = $"简介：{brief}\n版本：{version}\n作者：{author}";
+		private void DisableButton_Click(object sender, EventArgs e)
+		{
+			var disableBtnText = GetDisableBtnText();
+			if (MessageBox.Show($"确定要{disableBtnText}？", "切换", 
+				MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+			{
+				ToggleDisableBtn();
+			}
+		}
 
-            MessageBox.Show(this, message);
-        }
+		private void EnableNotifyTimer(int interval = 0)
+		{
+			if (interval <= 0)
+			{
+				notifyTimer.Interval = workingTime + relaxTime;
+			} else
+			{
+				notifyTimer.Interval = interval;
+			}
 
-        private void disable_button_Click(object sender, EventArgs e)
-        {
-            this.toggle_disable_btn();
-        }
-    }
+			notifyTimer.Enabled = true;
+		}
+
+		private void DisableNotifyTimer()
+		{
+			notifyTimer.Stop();
+		}
+
+		private void ToggleDisableBtn()
+		{
+			disableFlag = !disableFlag;
+			SetDisableBtnText();
+
+			if (disableFlag)
+			{
+				DisableNotifyTimer();
+			}
+			else
+			{
+				EnableNotifyTimer();
+			}
+		}
+
+		private void TimerEventProcessor(object sender, EventArgs e)
+		{
+			if (MessageBox.Show(new Form() { TopMost = true }, $"休息？（是）立即休息；（否）延后一分钟", "休息提示", 
+				MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+			{
+				OnTimerEvent();
+			}
+			else
+			{
+				DisableNotifyTimer();
+				EnableNotifyTimer(60 * 1000); // delay for one minute
+			}
+		}
+
+		private void OnTimerEvent()
+		{
+			DisableNotifyTimer();
+			ShowNotifyForm();
+			EnableNotifyTimer();
+		}
+
+		private void ShowNotifyForm()
+		{
+			var notifyForm = new NotifyForm();
+			notifyForm.ShowDialog();
+		}
+
+		private void LoadSetting()
+		{
+			relaxTime = Properties.Settings.Default.relaxTime * 60 * 1000; // minute
+			workingTime = Properties.Settings.Default.workingTime * 60 * 1000; // minute
+			dailyLimitTime = Properties.Settings.Default.dailyLimitTime * 60 * 60 * 1000; // hour
+		}
+
+		public void ReloadSetting()
+		{
+			LoadSetting();
+		}
+
+		private void EyeGuardIcon_MouseDoubleClick(object sender, MouseEventArgs e)
+		{
+			this.Visible = true;
+			this.WindowState = FormWindowState.Normal;
+			this.EyeGuardIcon.Visible = false;
+		}
+
+		private void MainForm_SizeChanged(object sender, EventArgs e)
+		{
+			if (this.WindowState == FormWindowState.Minimized)
+			{
+				this.Hide();
+				this.EyeGuardIcon.Visible = true;
+			}
+		}
+	}
 }
