@@ -176,7 +176,6 @@ namespace EyeGuard
 			this.Visible = true;
 			this.WindowState = FormWindowState.Normal;
 			this.ShowInTaskbar = true;
-			this.EyeGuardIcon.Visible = false;
 		}
 
 		private void HideMainForm()
