@@ -35,6 +35,8 @@ namespace EyeGuard
 
 		private void NotifyForm_Load(object sender, EventArgs e)
 		{
+			BlockInput(true);
+
 			relaxTimer.Tick += new EventHandler(TimerEventProcessor);
 			relaxTimer.Interval = 1000;
 			relaxTimer.Start();
@@ -46,7 +48,12 @@ namespace EyeGuard
 			{
 				relaxTimer.Stop();
 				this.Close();
+
+				BlockInput(false);
 			}
 		}
+
+		[System.Runtime.InteropServices.DllImport("user32.dll")]
+		private static extern bool BlockInput(bool block);
 	}
 }
