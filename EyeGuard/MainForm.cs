@@ -63,7 +63,7 @@ namespace EyeGuard
 			if (MessageBox.Show("立即休息？", "休息", 
 				MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 			{
-				OnTimerEvent();
+				RelaxRightNow();
 			}
 		}
 
@@ -121,19 +121,20 @@ namespace EyeGuard
 
 		private void TimerEventProcessor(object sender, EventArgs e)
 		{
+			DisableNotifyTimer();
+
 			if (MessageBox.Show(new Form() { TopMost = true }, $"休息？（是）立即休息；（否）延后一分钟", "休息提示", 
 				MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 			{
-				OnTimerEvent();
+				RelaxRightNow();
 			}
 			else
 			{
-				DisableNotifyTimer();
 				EnableNotifyTimer(60 * 1000); // delay for one minute
 			}
 		}
 
-		private void OnTimerEvent()
+		private void RelaxRightNow()
 		{
 			DisableNotifyTimer();
 			ShowNotifyForm();
