@@ -13,7 +13,6 @@ namespace EyeGuard
 	public partial class MainForm : Form
 	{
 		private bool disableFlag;
-		private int relaxTime;
 		private int workingTime;
 		private int dailyLimitTime;
 		private Timer notifyTimer;
@@ -60,7 +59,7 @@ namespace EyeGuard
 
 		private void RelaxButton_Click(object sender, EventArgs e)
 		{
-			if (MessageBox.Show("立即休息？", "休息", 
+			if (MessageBox.Show("立即休息？", "休息",
 				MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 			{
 				RelaxRightNow();
@@ -79,7 +78,7 @@ namespace EyeGuard
 		private void DisableButton_Click(object sender, EventArgs e)
 		{
 			var disableBtnText = GetDisableBtnText();
-			if (MessageBox.Show($"确定要{disableBtnText}？", "切换", 
+			if (MessageBox.Show($"确定要{disableBtnText}？", "切换",
 				MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 			{
 				ToggleDisableBtn();
@@ -91,7 +90,8 @@ namespace EyeGuard
 			if (interval <= 0)
 			{
 				notifyTimer.Interval = workingTime;
-			} else
+			}
+			else
 			{
 				notifyTimer.Interval = interval;
 			}
@@ -123,14 +123,17 @@ namespace EyeGuard
 		{
 			DisableNotifyTimer();
 
-			if (MessageBox.Show(new Form() { TopMost = true }, $"休息？（是）立即休息；（否）延后一分钟", "休息提示", 
-				MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+			using (var dummyForm = new Form() { TopMost = true })
 			{
-				RelaxRightNow();
-			}
-			else
-			{
-				EnableNotifyTimer(60 * 1000); // delay for one minute
+				if (MessageBox.Show(dummyForm, $"休息？（是）立即休息；（否）延后一分钟", "休息提示",
+					MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+				{
+					RelaxRightNow();
+				}
+				else
+				{
+					EnableNotifyTimer(60 * 1000); // delay for one minute
+				}
 			}
 		}
 
@@ -152,7 +155,6 @@ namespace EyeGuard
 
 		private void LoadSetting()
 		{
-			relaxTime = Properties.Settings.Default.relaxTime * 60 * 1000; // minute
 			workingTime = Properties.Settings.Default.workingTime * 60 * 1000; // minute
 			dailyLimitTime = Properties.Settings.Default.dailyLimitTime * 60 * 60 * 1000; // hour
 		}
