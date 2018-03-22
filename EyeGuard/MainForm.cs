@@ -169,6 +169,7 @@ namespace EyeGuard
 		{
 			this.Visible = true;
 			this.WindowState = FormWindowState.Normal;
+			this.ShowInTaskbar = true;
 			this.EyeGuardIcon.Visible = false;
 		}
 
@@ -177,6 +178,7 @@ namespace EyeGuard
 			if (this.WindowState == FormWindowState.Minimized)
 			{
 				this.Hide();
+				this.ShowInTaskbar = false;
 				this.EyeGuardIcon.Visible = true;
 			}
 		}
