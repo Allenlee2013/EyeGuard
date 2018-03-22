@@ -92,7 +92,7 @@ namespace EyeGuard
 		{
 			if (interval <= 0)
 			{
-				notifyTimer.Interval = workingTime + relaxTime;
+				notifyTimer.Interval = workingTime;
 			} else
 			{
 				notifyTimer.Interval = interval;
