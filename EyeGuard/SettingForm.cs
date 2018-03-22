@@ -13,6 +13,7 @@ namespace EyeGuard
 	public partial class SettingForm : Form
 	{
 		private MainForm mainForm;
+		private const string registerSubKey = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run";
 
 		public SettingForm(MainForm mainForm)
 		{
@@ -26,6 +27,7 @@ namespace EyeGuard
 			workingTimeComboBox.Text = Properties.Settings.Default.workingTime.ToString();
 			relaxTimeComboBox.Text = Properties.Settings.Default.relaxTime.ToString();
 			dailyLimitTimeComboBox.Text = Properties.Settings.Default.dailyLimitTime.ToString();
+			StartupCheckBox.Checked = IsSetStartUp();
 		}
 
 		private void SaveButton_Click(object sender, EventArgs e)
@@ -47,6 +49,58 @@ namespace EyeGuard
 		private void NoopButton_Click(object sender, EventArgs e)
 		{
 			this.Close();
+		}
+
+		private void StartupCheckBox_CheckedChanged(object sender, EventArgs e)
+		{
+			var isChecked = StartupCheckBox.Checked;
+			SetStartUp(isChecked);
+		}
+
+		private Microsoft.Win32.RegistryKey GetRKey()
+		{
+			return Microsoft.Win32.Registry.CurrentUser.OpenSubKey(registerSubKey, true);
+		}
+
+		private void GetRKeyAndPath(ref string keyName, ref string path)
+		{
+			path = Application.ExecutablePath;
+			keyName = path.Substring(path.LastIndexOf("\\") + 1);
+			keyName = keyName.Substring(0, keyName.LastIndexOf("."));
+		}
+
+		private bool IsSetStartUp()
+		{
+			var keyName = "";
+			var path = "";
+			var Rkey = GetRKey();
+			GetRKeyAndPath(ref keyName, ref path);
+			var value = Rkey.GetValue(keyName, "");
+			return (value.ToString() != "");
+		}
+
+		private void SetStartUp(bool flag)
+		{
+			var keyName = "";
+			var path = "";
+			var Rkey = GetRKey();
+			GetRKeyAndPath(ref keyName, ref path);
+
+			if (flag)
+			{
+				if (Rkey == null)
+				{
+					Rkey = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(registerSubKey);
+				}
+				Rkey.SetValue(keyName, path);
+			}
+			else
+			{
+				if (Rkey != null)
+				{
+					Rkey.DeleteValue(keyName, false);
+				}
+			}
 		}
 	}
 }

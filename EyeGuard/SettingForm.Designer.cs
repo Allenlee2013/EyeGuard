@@ -39,7 +39,10 @@
 			this.label1 = new System.Windows.Forms.Label();
 			this.SaveButton = new System.Windows.Forms.Button();
 			this.NoopButton = new System.Windows.Forms.Button();
+			this.systemSettingGroupBox = new System.Windows.Forms.GroupBox();
+			this.StartupCheckBox = new System.Windows.Forms.CheckBox();
 			this.timeSettingGroupBox.SuspendLayout();
+			this.systemSettingGroupBox.SuspendLayout();
 			this.SuspendLayout();
 			// 
 			// timeSettingGroupBox
@@ -163,7 +166,7 @@
 			// SaveButton
 			// 
 			this.SaveButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.SaveButton.Location = new System.Drawing.Point(203, 72);
+			this.SaveButton.Location = new System.Drawing.Point(203, 122);
 			this.SaveButton.Name = "SaveButton";
 			this.SaveButton.Size = new System.Drawing.Size(75, 23);
 			this.SaveButton.TabIndex = 1;
@@ -174,7 +177,7 @@
 			// NoopButton
 			// 
 			this.NoopButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.NoopButton.Location = new System.Drawing.Point(283, 72);
+			this.NoopButton.Location = new System.Drawing.Point(283, 122);
 			this.NoopButton.Name = "NoopButton";
 			this.NoopButton.Size = new System.Drawing.Size(75, 23);
 			this.NoopButton.TabIndex = 2;
@@ -182,11 +185,34 @@
 			this.NoopButton.UseVisualStyleBackColor = true;
 			this.NoopButton.Click += new System.EventHandler(this.NoopButton_Click);
 			// 
+			// systemSettingGroupBox
+			// 
+			this.systemSettingGroupBox.Controls.Add(this.StartupCheckBox);
+			this.systemSettingGroupBox.Location = new System.Drawing.Point(12, 67);
+			this.systemSettingGroupBox.Name = "systemSettingGroupBox";
+			this.systemSettingGroupBox.Size = new System.Drawing.Size(346, 48);
+			this.systemSettingGroupBox.TabIndex = 7;
+			this.systemSettingGroupBox.TabStop = false;
+			this.systemSettingGroupBox.Text = "系统设置";
+			// 
+			// StartupCheckBox
+			// 
+			this.StartupCheckBox.AutoSize = true;
+			this.StartupCheckBox.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.StartupCheckBox.Location = new System.Drawing.Point(9, 20);
+			this.StartupCheckBox.Name = "StartupCheckBox";
+			this.StartupCheckBox.Size = new System.Drawing.Size(108, 16);
+			this.StartupCheckBox.TabIndex = 1;
+			this.StartupCheckBox.Text = "随系统自启动？";
+			this.StartupCheckBox.UseVisualStyleBackColor = true;
+			this.StartupCheckBox.CheckedChanged += new System.EventHandler(this.StartupCheckBox_CheckedChanged);
+			// 
 			// SettingForm
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.ClientSize = new System.Drawing.Size(371, 107);
+			this.ClientSize = new System.Drawing.Size(371, 151);
+			this.Controls.Add(this.systemSettingGroupBox);
 			this.Controls.Add(this.NoopButton);
 			this.Controls.Add(this.SaveButton);
 			this.Controls.Add(this.timeSettingGroupBox);
@@ -202,6 +228,8 @@
 			this.Load += new System.EventHandler(this.SettingForm_Load);
 			this.timeSettingGroupBox.ResumeLayout(false);
 			this.timeSettingGroupBox.PerformLayout();
+			this.systemSettingGroupBox.ResumeLayout(false);
+			this.systemSettingGroupBox.PerformLayout();
 			this.ResumeLayout(false);
 
 		}
@@ -218,5 +246,7 @@
 		private System.Windows.Forms.ComboBox dailyLimitTimeComboBox;
 		private System.Windows.Forms.Button SaveButton;
 		private System.Windows.Forms.Button NoopButton;
+		private System.Windows.Forms.GroupBox systemSettingGroupBox;
+		private System.Windows.Forms.CheckBox StartupCheckBox;
 	}
 }
