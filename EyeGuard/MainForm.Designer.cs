@@ -39,8 +39,8 @@
 			this.MenuItem_Hide = new System.Windows.Forms.ToolStripMenuItem();
 			this.MenuItem_Show = new System.Windows.Forms.ToolStripMenuItem();
 			this.MenuItem_Relax = new System.Windows.Forms.ToolStripMenuItem();
-			this.MenuItem_Quit = new System.Windows.Forms.ToolStripMenuItem();
 			this.MenuItem_Toggle = new System.Windows.Forms.ToolStripMenuItem();
+			this.MenuItem_Quit = new System.Windows.Forms.ToolStripMenuItem();
 			this.IconContextMenuStrip.SuspendLayout();
 			this.SuspendLayout();
 			// 
@@ -118,42 +118,42 @@
             this.MenuItem_Toggle,
             this.MenuItem_Quit});
 			this.IconContextMenuStrip.Name = "IconContextMenuStrip";
-			this.IconContextMenuStrip.Size = new System.Drawing.Size(181, 136);
+			this.IconContextMenuStrip.Size = new System.Drawing.Size(95, 114);
 			// 
 			// MenuItem_Hide
 			// 
 			this.MenuItem_Hide.Name = "MenuItem_Hide";
-			this.MenuItem_Hide.Size = new System.Drawing.Size(180, 22);
+			this.MenuItem_Hide.Size = new System.Drawing.Size(94, 22);
 			this.MenuItem_Hide.Text = "隐藏";
 			this.MenuItem_Hide.Click += new System.EventHandler(this.MenuItem_Hide_Click);
 			// 
 			// MenuItem_Show
 			// 
 			this.MenuItem_Show.Name = "MenuItem_Show";
-			this.MenuItem_Show.Size = new System.Drawing.Size(180, 22);
+			this.MenuItem_Show.Size = new System.Drawing.Size(94, 22);
 			this.MenuItem_Show.Text = "显示";
 			this.MenuItem_Show.Click += new System.EventHandler(this.MenuItem_Show_Click);
 			// 
 			// MenuItem_Relax
 			// 
 			this.MenuItem_Relax.Name = "MenuItem_Relax";
-			this.MenuItem_Relax.Size = new System.Drawing.Size(180, 22);
+			this.MenuItem_Relax.Size = new System.Drawing.Size(94, 22);
 			this.MenuItem_Relax.Text = "休息";
 			this.MenuItem_Relax.Click += new System.EventHandler(this.MenuItem_Relax_Click);
-			// 
-			// MenuItem_Quit
-			// 
-			this.MenuItem_Quit.Name = "MenuItem_Quit";
-			this.MenuItem_Quit.Size = new System.Drawing.Size(180, 22);
-			this.MenuItem_Quit.Text = "退出";
-			this.MenuItem_Quit.Click += new System.EventHandler(this.MenuItem_Quit_Click);
 			// 
 			// MenuItem_Toggle
 			// 
 			this.MenuItem_Toggle.Name = "MenuItem_Toggle";
-			this.MenuItem_Toggle.Size = new System.Drawing.Size(180, 22);
+			this.MenuItem_Toggle.Size = new System.Drawing.Size(94, 22);
 			this.MenuItem_Toggle.Text = "切换";
 			this.MenuItem_Toggle.Click += new System.EventHandler(this.MenuItem_Toggle_Click);
+			// 
+			// MenuItem_Quit
+			// 
+			this.MenuItem_Quit.Name = "MenuItem_Quit";
+			this.MenuItem_Quit.Size = new System.Drawing.Size(94, 22);
+			this.MenuItem_Quit.Text = "退出";
+			this.MenuItem_Quit.Click += new System.EventHandler(this.MenuItem_Quit_Click);
 			// 
 			// MainForm
 			// 
@@ -176,6 +176,7 @@
 			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
 			this.Text = "EyeGuard！路还很长，歇会儿，再出发~";
 			this.WindowState = System.Windows.Forms.FormWindowState.Minimized;
+			this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainForm_FormClosing);
 			this.Load += new System.EventHandler(this.MainForm_Load);
 			this.SizeChanged += new System.EventHandler(this.MainForm_SizeChanged);
 			this.IconContextMenuStrip.ResumeLayout(false);
