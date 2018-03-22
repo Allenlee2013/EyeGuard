@@ -51,11 +51,12 @@ namespace EyeGuard
 
 		private void SettingButton_Click(object sender, EventArgs e)
 		{
-			var settingForm = new SettingForm(this)
+			using (var settingForm = new SettingForm(this) { StartPosition = FormStartPosition.CenterParent })
 			{
-				StartPosition = FormStartPosition.CenterParent
-			};
-			settingForm.ShowDialog(this);
+				settingForm.ShowDialog(this);
+				settingForm.Close();
+				settingForm.Dispose();
+			}
 		}
 
 		private void RelaxButton_Click(object sender, EventArgs e)
@@ -69,11 +70,12 @@ namespace EyeGuard
 
 		private void AboutButton_Click(object sender, EventArgs e)
 		{
-			var aboutForm = new AboutForm
+			using (var aboutForm = new AboutForm { StartPosition = FormStartPosition.CenterParent })
 			{
-				StartPosition = FormStartPosition.CenterParent
-			};
-			aboutForm.ShowDialog(this);
+				aboutForm.ShowDialog(this);
+				aboutForm.Close();
+				aboutForm.Dispose();
+			}
 		}
 
 		private void DisableButton_Click(object sender, EventArgs e)
@@ -143,8 +145,12 @@ namespace EyeGuard
 
 		private void ShowNotifyForm()
 		{
-			var notifyForm = new NotifyForm();
-			notifyForm.ShowDialog();
+			using (var notifyForm = new NotifyForm())
+			{
+				notifyForm.ShowDialog(this);
+				notifyForm.Close();
+				notifyForm.Dispose();
+			}
 		}
 
 		private void LoadSetting()
