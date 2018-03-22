@@ -223,5 +223,14 @@ namespace EyeGuard
 		{
 			DisableButton_Click(sender, e);
 		}
+
+		private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
+		{
+			if (this.WindowState != FormWindowState.Minimized)
+			{
+				e.Cancel = true;
+				HideMainForm();
+			}
+		}
 	}
 }
