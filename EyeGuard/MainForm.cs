@@ -27,6 +27,7 @@ namespace EyeGuard
 		{
 			disableFlag = false;
 			SetDisableBtnText();
+			SetToggleMenuItemText();
 
 			LoadSetting();
 
@@ -40,6 +41,11 @@ namespace EyeGuard
 		private void SetDisableBtnText()
 		{
 			DisableButton.Text = GetDisableBtnText();
+		}
+
+		private void SetToggleMenuItemText()
+		{
+			MenuItem_Toggle.Text = GetDisableBtnText();
 		}
 
 		private string GetDisableBtnText()
@@ -108,6 +114,7 @@ namespace EyeGuard
 		{
 			disableFlag = !disableFlag;
 			SetDisableBtnText();
+			SetToggleMenuItemText();
 
 			if (disableFlag)
 			{
@@ -164,7 +171,7 @@ namespace EyeGuard
 			LoadSetting();
 		}
 
-		private void EyeGuardIcon_MouseDoubleClick(object sender, MouseEventArgs e)
+		private void ShowMainForm()
 		{
 			this.Visible = true;
 			this.WindowState = FormWindowState.Normal;
@@ -172,14 +179,50 @@ namespace EyeGuard
 			this.EyeGuardIcon.Visible = false;
 		}
 
+		private void HideMainForm()
+		{
+			this.Hide();
+			this.ShowInTaskbar = false;
+			this.EyeGuardIcon.Visible = true;
+		}
+
+		private void EyeGuardIcon_MouseDoubleClick(object sender, MouseEventArgs e)
+		{
+			ShowMainForm();
+		}
+
 		private void MainForm_SizeChanged(object sender, EventArgs e)
 		{
 			if (this.WindowState == FormWindowState.Minimized)
 			{
-				this.Hide();
-				this.ShowInTaskbar = false;
-				this.EyeGuardIcon.Visible = true;
+				HideMainForm();
 			}
+		}
+
+		private void MenuItem_Hide_Click(object sender, EventArgs e)
+		{
+			HideMainForm();
+		}
+
+		private void MenuItem_Show_Click(object sender, EventArgs e)
+		{
+			ShowMainForm();
+		}
+
+		private void MenuItem_Quit_Click(object sender, EventArgs e)
+		{
+			this.Close();
+			this.Dispose();
+		}
+
+		private void MenuItem_Relax_Click(object sender, EventArgs e)
+		{
+			RelaxButton_Click(sender, e);
+		}
+
+		private void MenuItem_Toggle_Click(object sender, EventArgs e)
+		{
+			DisableButton_Click(sender, e);
 		}
 	}
 }

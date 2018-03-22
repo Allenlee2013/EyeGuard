@@ -35,6 +35,13 @@
 			this.DisableButton = new System.Windows.Forms.Button();
 			this.AboutButton = new System.Windows.Forms.Button();
 			this.EyeGuardIcon = new System.Windows.Forms.NotifyIcon(this.components);
+			this.IconContextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
+			this.MenuItem_Hide = new System.Windows.Forms.ToolStripMenuItem();
+			this.MenuItem_Show = new System.Windows.Forms.ToolStripMenuItem();
+			this.MenuItem_Relax = new System.Windows.Forms.ToolStripMenuItem();
+			this.MenuItem_Quit = new System.Windows.Forms.ToolStripMenuItem();
+			this.MenuItem_Toggle = new System.Windows.Forms.ToolStripMenuItem();
+			this.IconContextMenuStrip.SuspendLayout();
 			this.SuspendLayout();
 			// 
 			// SettingButton
@@ -95,10 +102,58 @@
 			// 
 			// EyeGuardIcon
 			// 
+			this.EyeGuardIcon.ContextMenuStrip = this.IconContextMenuStrip;
 			this.EyeGuardIcon.Icon = ((System.Drawing.Icon)(resources.GetObject("EyeGuardIcon.Icon")));
 			this.EyeGuardIcon.Text = "EyeGuard";
 			this.EyeGuardIcon.Visible = true;
 			this.EyeGuardIcon.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.EyeGuardIcon_MouseDoubleClick);
+			// 
+			// IconContextMenuStrip
+			// 
+			this.IconContextMenuStrip.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.IconContextMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.MenuItem_Hide,
+            this.MenuItem_Show,
+            this.MenuItem_Relax,
+            this.MenuItem_Toggle,
+            this.MenuItem_Quit});
+			this.IconContextMenuStrip.Name = "IconContextMenuStrip";
+			this.IconContextMenuStrip.Size = new System.Drawing.Size(181, 136);
+			// 
+			// MenuItem_Hide
+			// 
+			this.MenuItem_Hide.Name = "MenuItem_Hide";
+			this.MenuItem_Hide.Size = new System.Drawing.Size(180, 22);
+			this.MenuItem_Hide.Text = "隐藏";
+			this.MenuItem_Hide.Click += new System.EventHandler(this.MenuItem_Hide_Click);
+			// 
+			// MenuItem_Show
+			// 
+			this.MenuItem_Show.Name = "MenuItem_Show";
+			this.MenuItem_Show.Size = new System.Drawing.Size(180, 22);
+			this.MenuItem_Show.Text = "显示";
+			this.MenuItem_Show.Click += new System.EventHandler(this.MenuItem_Show_Click);
+			// 
+			// MenuItem_Relax
+			// 
+			this.MenuItem_Relax.Name = "MenuItem_Relax";
+			this.MenuItem_Relax.Size = new System.Drawing.Size(180, 22);
+			this.MenuItem_Relax.Text = "休息";
+			this.MenuItem_Relax.Click += new System.EventHandler(this.MenuItem_Relax_Click);
+			// 
+			// MenuItem_Quit
+			// 
+			this.MenuItem_Quit.Name = "MenuItem_Quit";
+			this.MenuItem_Quit.Size = new System.Drawing.Size(180, 22);
+			this.MenuItem_Quit.Text = "退出";
+			this.MenuItem_Quit.Click += new System.EventHandler(this.MenuItem_Quit_Click);
+			// 
+			// MenuItem_Toggle
+			// 
+			this.MenuItem_Toggle.Name = "MenuItem_Toggle";
+			this.MenuItem_Toggle.Size = new System.Drawing.Size(180, 22);
+			this.MenuItem_Toggle.Text = "切换";
+			this.MenuItem_Toggle.Click += new System.EventHandler(this.MenuItem_Toggle_Click);
 			// 
 			// MainForm
 			// 
@@ -123,6 +178,7 @@
 			this.WindowState = System.Windows.Forms.FormWindowState.Minimized;
 			this.Load += new System.EventHandler(this.MainForm_Load);
 			this.SizeChanged += new System.EventHandler(this.MainForm_SizeChanged);
+			this.IconContextMenuStrip.ResumeLayout(false);
 			this.ResumeLayout(false);
 
         }
@@ -133,6 +189,12 @@
         private System.Windows.Forms.Button DisableButton;
         private System.Windows.Forms.Button AboutButton;
 		private System.Windows.Forms.NotifyIcon EyeGuardIcon;
+		private System.Windows.Forms.ContextMenuStrip IconContextMenuStrip;
+		private System.Windows.Forms.ToolStripMenuItem MenuItem_Hide;
+		private System.Windows.Forms.ToolStripMenuItem MenuItem_Show;
+		private System.Windows.Forms.ToolStripMenuItem MenuItem_Quit;
+		private System.Windows.Forms.ToolStripMenuItem MenuItem_Relax;
+		private System.Windows.Forms.ToolStripMenuItem MenuItem_Toggle;
 	}
 }
 
