@@ -37,7 +37,7 @@ namespace EyeGuard
 			RelaxProgressBar.Minimum = 0;
 			RelaxProgressBar.Maximum = relaxTime;
 			RelaxProgressBar.Value = relaxTime;
-			RelaxProgressBar.Location = new Point(screen.Bounds.Left, screen.Bounds.Top + screen.Bounds.Height / 3 * 2);
+			RelaxProgressBar.Location = new Point(0, screen.Bounds.Height * 618 / 1000); // offset to parent window
 			RelaxProgressBar.Height = 1;
 			RelaxProgressBar.Width = screen.Bounds.Width;
 		}
