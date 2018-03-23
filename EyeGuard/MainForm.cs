@@ -211,7 +211,6 @@ namespace EyeGuard
 		private void MenuItem_Quit_Click(object sender, EventArgs e)
 		{
 			this.Close();
-			this.Dispose();
 		}
 
 		private void MenuItem_Relax_Click(object sender, EventArgs e)
