@@ -14,23 +14,32 @@ namespace EyeGuard
 	{
 		Timer relaxTimer = new Timer();
 
-		public NotifyForm()
+		public NotifyForm(Screen screen)
 		{
 			InitializeComponent();
 
-			InitRelaxProgressBar();
+			InitForm(screen);
+			InitRelaxProgressBar(screen);
 		}
 
-		public void InitRelaxProgressBar()
+		private void InitForm(Screen screen)
+		{
+			this.StartPosition = FormStartPosition.Manual;
+			this.Location = new Point(screen.Bounds.Left, screen.Bounds.Top);
+			this.FormBorderStyle = FormBorderStyle.None;
+			this.WindowState = FormWindowState.Maximized;
+		}
+
+		private void InitRelaxProgressBar(Screen screen)
 		{
 			var relaxTime = Properties.Settings.Default.relaxTime * 60; // minutes to seconds
 
 			RelaxProgressBar.Minimum = 0;
 			RelaxProgressBar.Maximum = relaxTime;
 			RelaxProgressBar.Value = relaxTime;
-			RelaxProgressBar.Location = new Point(0, Screen.PrimaryScreen.Bounds.Height / 3 * 2);
+			RelaxProgressBar.Location = new Point(screen.Bounds.Left, screen.Bounds.Top + screen.Bounds.Height / 3 * 2);
 			RelaxProgressBar.Height = 1;
-			RelaxProgressBar.Width = Screen.PrimaryScreen.Bounds.Width;
+			RelaxProgressBar.Width = screen.Bounds.Width;
 		}
 
 		private void NotifyForm_Load(object sender, EventArgs e)
@@ -48,6 +57,7 @@ namespace EyeGuard
 			{
 				relaxTimer.Stop();
 				this.Close();
+				this.Dispose();
 
 				NativeMethods.BlockInput(false);
 			}

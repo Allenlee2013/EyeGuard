@@ -153,10 +153,11 @@ namespace EyeGuard
 
 		private void ShowNotifyForm()
 		{
-			using (var notifyForm = new NotifyForm())
+			var screens = Screen.AllScreens;
+			foreach (var screen in screens)
 			{
+				var notifyForm = new NotifyForm(screen);
 				notifyForm.ShowDialog(this);
-				notifyForm.Close();
 			}
 		}
 
