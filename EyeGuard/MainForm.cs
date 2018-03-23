@@ -157,7 +157,7 @@ namespace EyeGuard
 			foreach (var screen in screens)
 			{
 				var notifyForm = new NotifyForm(screen);
-				notifyForm.ShowDialog(this);
+				notifyForm.Show(this);
 			}
 		}
 
