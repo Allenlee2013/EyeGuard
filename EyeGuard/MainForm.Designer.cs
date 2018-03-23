@@ -50,7 +50,7 @@
 			this.SettingButton.FlatAppearance.BorderSize = 0;
 			this.SettingButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.SettingButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.SettingButton.Location = new System.Drawing.Point(685, 8);
+			this.SettingButton.Location = new System.Drawing.Point(676, 12);
 			this.SettingButton.Name = "SettingButton";
 			this.SettingButton.Size = new System.Drawing.Size(37, 23);
 			this.SettingButton.TabIndex = 0;
@@ -64,7 +64,7 @@
 			this.RelaxButton.FlatAppearance.BorderSize = 0;
 			this.RelaxButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.RelaxButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.RelaxButton.Location = new System.Drawing.Point(685, 37);
+			this.RelaxButton.Location = new System.Drawing.Point(676, 41);
 			this.RelaxButton.Name = "RelaxButton";
 			this.RelaxButton.Size = new System.Drawing.Size(37, 23);
 			this.RelaxButton.TabIndex = 1;
@@ -78,7 +78,7 @@
 			this.DisableButton.FlatAppearance.BorderSize = 0;
 			this.DisableButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.DisableButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.DisableButton.Location = new System.Drawing.Point(685, 66);
+			this.DisableButton.Location = new System.Drawing.Point(676, 70);
 			this.DisableButton.Name = "DisableButton";
 			this.DisableButton.Size = new System.Drawing.Size(37, 23);
 			this.DisableButton.TabIndex = 2;
@@ -92,7 +92,7 @@
 			this.AboutButton.FlatAppearance.BorderSize = 0;
 			this.AboutButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.AboutButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.AboutButton.Location = new System.Drawing.Point(685, 95);
+			this.AboutButton.Location = new System.Drawing.Point(676, 99);
 			this.AboutButton.Name = "AboutButton";
 			this.AboutButton.Size = new System.Drawing.Size(37, 23);
 			this.AboutButton.TabIndex = 3;
