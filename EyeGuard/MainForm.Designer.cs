@@ -179,7 +179,6 @@
 			this.WindowState = System.Windows.Forms.FormWindowState.Minimized;
 			this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainForm_FormClosing);
 			this.Load += new System.EventHandler(this.MainForm_Load);
-			this.SizeChanged += new System.EventHandler(this.MainForm_SizeChanged);
 			this.IconContextMenuStrip.ResumeLayout(false);
 			this.ResumeLayout(false);
 

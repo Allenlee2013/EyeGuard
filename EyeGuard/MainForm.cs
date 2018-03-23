@@ -174,28 +174,21 @@ namespace EyeGuard
 		private void ShowMainForm()
 		{
 			this.Visible = true;
-			this.WindowState = FormWindowState.Normal;
 			this.ShowInTaskbar = true;
+			this.WindowState = FormWindowState.Normal;
 		}
 
 		private void HideMainForm()
 		{
 			this.Hide();
 			this.ShowInTaskbar = false;
+			this.WindowState = FormWindowState.Minimized;
 			this.EyeGuardIcon.Visible = true;
 		}
 
 		private void EyeGuardIcon_MouseDoubleClick(object sender, MouseEventArgs e)
 		{
 			ShowMainForm();
-		}
-
-		private void MainForm_SizeChanged(object sender, EventArgs e)
-		{
-			if (this.WindowState == FormWindowState.Minimized)
-			{
-				HideMainForm();
-			}
 		}
 
 		private void MenuItem_Hide_Click(object sender, EventArgs e)
