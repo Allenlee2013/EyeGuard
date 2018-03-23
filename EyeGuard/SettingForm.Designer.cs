@@ -169,7 +169,7 @@
 			this.SaveButton.Location = new System.Drawing.Point(203, 122);
 			this.SaveButton.Name = "SaveButton";
 			this.SaveButton.Size = new System.Drawing.Size(75, 23);
-			this.SaveButton.TabIndex = 1;
+			this.SaveButton.TabIndex = 2;
 			this.SaveButton.Text = "保存";
 			this.SaveButton.UseVisualStyleBackColor = true;
 			this.SaveButton.Click += new System.EventHandler(this.SaveButton_Click);
@@ -180,7 +180,7 @@
 			this.NoopButton.Location = new System.Drawing.Point(283, 122);
 			this.NoopButton.Name = "NoopButton";
 			this.NoopButton.Size = new System.Drawing.Size(75, 23);
-			this.NoopButton.TabIndex = 2;
+			this.NoopButton.TabIndex = 3;
 			this.NoopButton.Text = "取消";
 			this.NoopButton.UseVisualStyleBackColor = true;
 			this.NoopButton.Click += new System.EventHandler(this.NoopButton_Click);
@@ -191,7 +191,7 @@
 			this.systemSettingGroupBox.Location = new System.Drawing.Point(12, 67);
 			this.systemSettingGroupBox.Name = "systemSettingGroupBox";
 			this.systemSettingGroupBox.Size = new System.Drawing.Size(346, 48);
-			this.systemSettingGroupBox.TabIndex = 7;
+			this.systemSettingGroupBox.TabIndex = 1;
 			this.systemSettingGroupBox.TabStop = false;
 			this.systemSettingGroupBox.Text = "系统设置";
 			// 
