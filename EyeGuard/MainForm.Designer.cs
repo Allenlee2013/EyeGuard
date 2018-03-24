@@ -28,159 +28,159 @@
         /// </summary>
         private void InitializeComponent()
         {
-			this.components = new System.ComponentModel.Container();
-			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
-			this.SettingButton = new System.Windows.Forms.Button();
-			this.RelaxButton = new System.Windows.Forms.Button();
-			this.DisableButton = new System.Windows.Forms.Button();
-			this.AboutButton = new System.Windows.Forms.Button();
-			this.EyeGuardIcon = new System.Windows.Forms.NotifyIcon(this.components);
-			this.IconContextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
-			this.MenuItem_Hide = new System.Windows.Forms.ToolStripMenuItem();
-			this.MenuItem_Show = new System.Windows.Forms.ToolStripMenuItem();
-			this.MenuItem_Relax = new System.Windows.Forms.ToolStripMenuItem();
-			this.MenuItem_Toggle = new System.Windows.Forms.ToolStripMenuItem();
-			this.MenuItem_Quit = new System.Windows.Forms.ToolStripMenuItem();
-			this.IconContextMenuStrip.SuspendLayout();
-			this.SuspendLayout();
-			// 
-			// SettingButton
-			// 
-			this.SettingButton.BackColor = System.Drawing.Color.Transparent;
-			this.SettingButton.FlatAppearance.BorderSize = 0;
-			this.SettingButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.SettingButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.SettingButton.Location = new System.Drawing.Point(676, 12);
-			this.SettingButton.Name = "SettingButton";
-			this.SettingButton.Size = new System.Drawing.Size(37, 23);
-			this.SettingButton.TabIndex = 0;
-			this.SettingButton.Text = "设置";
-			this.SettingButton.UseVisualStyleBackColor = false;
-			this.SettingButton.Click += new System.EventHandler(this.SettingButton_Click);
-			// 
-			// RelaxButton
-			// 
-			this.RelaxButton.BackColor = System.Drawing.Color.Transparent;
-			this.RelaxButton.FlatAppearance.BorderSize = 0;
-			this.RelaxButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.RelaxButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.RelaxButton.Location = new System.Drawing.Point(676, 41);
-			this.RelaxButton.Name = "RelaxButton";
-			this.RelaxButton.Size = new System.Drawing.Size(37, 23);
-			this.RelaxButton.TabIndex = 1;
-			this.RelaxButton.Text = "休息";
-			this.RelaxButton.UseVisualStyleBackColor = false;
-			this.RelaxButton.Click += new System.EventHandler(this.RelaxButton_Click);
-			// 
-			// DisableButton
-			// 
-			this.DisableButton.BackColor = System.Drawing.Color.Transparent;
-			this.DisableButton.FlatAppearance.BorderSize = 0;
-			this.DisableButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.DisableButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.DisableButton.Location = new System.Drawing.Point(676, 70);
-			this.DisableButton.Name = "DisableButton";
-			this.DisableButton.Size = new System.Drawing.Size(37, 23);
-			this.DisableButton.TabIndex = 2;
-			this.DisableButton.Text = "暂停";
-			this.DisableButton.UseVisualStyleBackColor = false;
-			this.DisableButton.Click += new System.EventHandler(this.DisableButton_Click);
-			// 
-			// AboutButton
-			// 
-			this.AboutButton.BackColor = System.Drawing.Color.Transparent;
-			this.AboutButton.FlatAppearance.BorderSize = 0;
-			this.AboutButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.AboutButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.AboutButton.Location = new System.Drawing.Point(676, 99);
-			this.AboutButton.Name = "AboutButton";
-			this.AboutButton.Size = new System.Drawing.Size(37, 23);
-			this.AboutButton.TabIndex = 3;
-			this.AboutButton.Text = "关于";
-			this.AboutButton.UseVisualStyleBackColor = false;
-			this.AboutButton.Click += new System.EventHandler(this.AboutButton_Click);
-			// 
-			// EyeGuardIcon
-			// 
-			this.EyeGuardIcon.ContextMenuStrip = this.IconContextMenuStrip;
-			this.EyeGuardIcon.Icon = ((System.Drawing.Icon)(resources.GetObject("EyeGuardIcon.Icon")));
-			this.EyeGuardIcon.Text = "EyeGuard";
-			this.EyeGuardIcon.Visible = true;
-			this.EyeGuardIcon.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.EyeGuardIcon_MouseDoubleClick);
-			// 
-			// IconContextMenuStrip
-			// 
-			this.IconContextMenuStrip.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.IconContextMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
+            this.SettingButton = new System.Windows.Forms.Button();
+            this.RelaxButton = new System.Windows.Forms.Button();
+            this.DisableButton = new System.Windows.Forms.Button();
+            this.AboutButton = new System.Windows.Forms.Button();
+            this.EyeGuardIcon = new System.Windows.Forms.NotifyIcon(this.components);
+            this.IconContextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.MenuItem_Hide = new System.Windows.Forms.ToolStripMenuItem();
+            this.MenuItem_Show = new System.Windows.Forms.ToolStripMenuItem();
+            this.MenuItem_Relax = new System.Windows.Forms.ToolStripMenuItem();
+            this.MenuItem_Toggle = new System.Windows.Forms.ToolStripMenuItem();
+            this.MenuItem_Quit = new System.Windows.Forms.ToolStripMenuItem();
+            this.IconContextMenuStrip.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // SettingButton
+            // 
+            this.SettingButton.BackColor = System.Drawing.Color.Transparent;
+            this.SettingButton.FlatAppearance.BorderSize = 0;
+            this.SettingButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.SettingButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.SettingButton.Location = new System.Drawing.Point(674, 12);
+            this.SettingButton.Name = "SettingButton";
+            this.SettingButton.Size = new System.Drawing.Size(41, 23);
+            this.SettingButton.TabIndex = 0;
+            this.SettingButton.Text = "设置";
+            this.SettingButton.UseVisualStyleBackColor = false;
+            this.SettingButton.Click += new System.EventHandler(this.SettingButton_Click);
+            // 
+            // RelaxButton
+            // 
+            this.RelaxButton.BackColor = System.Drawing.Color.Transparent;
+            this.RelaxButton.FlatAppearance.BorderSize = 0;
+            this.RelaxButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.RelaxButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.RelaxButton.Location = new System.Drawing.Point(674, 41);
+            this.RelaxButton.Name = "RelaxButton";
+            this.RelaxButton.Size = new System.Drawing.Size(41, 23);
+            this.RelaxButton.TabIndex = 1;
+            this.RelaxButton.Text = "休息";
+            this.RelaxButton.UseVisualStyleBackColor = false;
+            this.RelaxButton.Click += new System.EventHandler(this.RelaxButton_Click);
+            // 
+            // DisableButton
+            // 
+            this.DisableButton.BackColor = System.Drawing.Color.Transparent;
+            this.DisableButton.FlatAppearance.BorderSize = 0;
+            this.DisableButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.DisableButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.DisableButton.Location = new System.Drawing.Point(674, 70);
+            this.DisableButton.Name = "DisableButton";
+            this.DisableButton.Size = new System.Drawing.Size(41, 23);
+            this.DisableButton.TabIndex = 2;
+            this.DisableButton.Text = "暂停";
+            this.DisableButton.UseVisualStyleBackColor = false;
+            this.DisableButton.Click += new System.EventHandler(this.DisableButton_Click);
+            // 
+            // AboutButton
+            // 
+            this.AboutButton.BackColor = System.Drawing.Color.Transparent;
+            this.AboutButton.FlatAppearance.BorderSize = 0;
+            this.AboutButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.AboutButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.AboutButton.Location = new System.Drawing.Point(674, 99);
+            this.AboutButton.Name = "AboutButton";
+            this.AboutButton.Size = new System.Drawing.Size(41, 23);
+            this.AboutButton.TabIndex = 3;
+            this.AboutButton.Text = "关于";
+            this.AboutButton.UseVisualStyleBackColor = false;
+            this.AboutButton.Click += new System.EventHandler(this.AboutButton_Click);
+            // 
+            // EyeGuardIcon
+            // 
+            this.EyeGuardIcon.ContextMenuStrip = this.IconContextMenuStrip;
+            this.EyeGuardIcon.Icon = ((System.Drawing.Icon)(resources.GetObject("EyeGuardIcon.Icon")));
+            this.EyeGuardIcon.Text = "EyeGuard";
+            this.EyeGuardIcon.Visible = true;
+            this.EyeGuardIcon.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.EyeGuardIcon_MouseDoubleClick);
+            // 
+            // IconContextMenuStrip
+            // 
+            this.IconContextMenuStrip.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.IconContextMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.MenuItem_Hide,
             this.MenuItem_Show,
             this.MenuItem_Relax,
             this.MenuItem_Toggle,
             this.MenuItem_Quit});
-			this.IconContextMenuStrip.Name = "IconContextMenuStrip";
-			this.IconContextMenuStrip.Size = new System.Drawing.Size(95, 114);
-			// 
-			// MenuItem_Hide
-			// 
-			this.MenuItem_Hide.Name = "MenuItem_Hide";
-			this.MenuItem_Hide.Size = new System.Drawing.Size(94, 22);
-			this.MenuItem_Hide.Text = "隐藏";
-			this.MenuItem_Hide.Click += new System.EventHandler(this.MenuItem_Hide_Click);
-			// 
-			// MenuItem_Show
-			// 
-			this.MenuItem_Show.Name = "MenuItem_Show";
-			this.MenuItem_Show.Size = new System.Drawing.Size(94, 22);
-			this.MenuItem_Show.Text = "显示";
-			this.MenuItem_Show.Click += new System.EventHandler(this.MenuItem_Show_Click);
-			// 
-			// MenuItem_Relax
-			// 
-			this.MenuItem_Relax.Name = "MenuItem_Relax";
-			this.MenuItem_Relax.Size = new System.Drawing.Size(94, 22);
-			this.MenuItem_Relax.Text = "休息";
-			this.MenuItem_Relax.Click += new System.EventHandler(this.MenuItem_Relax_Click);
-			// 
-			// MenuItem_Toggle
-			// 
-			this.MenuItem_Toggle.Name = "MenuItem_Toggle";
-			this.MenuItem_Toggle.Size = new System.Drawing.Size(94, 22);
-			this.MenuItem_Toggle.Text = "切换";
-			this.MenuItem_Toggle.Click += new System.EventHandler(this.MenuItem_Toggle_Click);
-			// 
-			// MenuItem_Quit
-			// 
-			this.MenuItem_Quit.Name = "MenuItem_Quit";
-			this.MenuItem_Quit.Size = new System.Drawing.Size(94, 22);
-			this.MenuItem_Quit.Text = "退出";
-			this.MenuItem_Quit.Click += new System.EventHandler(this.MenuItem_Quit_Click);
-			// 
-			// MainForm
-			// 
-			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.BackgroundImage = global::EyeGuard.Properties.Resources.go_ahead;
-			this.ClientSize = new System.Drawing.Size(725, 900);
-			this.Controls.Add(this.AboutButton);
-			this.Controls.Add(this.DisableButton);
-			this.Controls.Add(this.RelaxButton);
-			this.Controls.Add(this.SettingButton);
-			this.Cursor = System.Windows.Forms.Cursors.Default;
-			this.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-			this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-			this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-			this.MaximizeBox = false;
-			this.MinimizeBox = false;
-			this.Name = "MainForm";
-			this.ShowInTaskbar = false;
-			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-			this.Text = "EyeGuard！路还很长，歇会儿，再出发~";
-			this.WindowState = System.Windows.Forms.FormWindowState.Minimized;
-			this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainForm_FormClosing);
-			this.Load += new System.EventHandler(this.MainForm_Load);
-			this.IconContextMenuStrip.ResumeLayout(false);
-			this.ResumeLayout(false);
+            this.IconContextMenuStrip.Name = "IconContextMenuStrip";
+            this.IconContextMenuStrip.Size = new System.Drawing.Size(99, 114);
+            // 
+            // MenuItem_Hide
+            // 
+            this.MenuItem_Hide.Name = "MenuItem_Hide";
+            this.MenuItem_Hide.Size = new System.Drawing.Size(98, 22);
+            this.MenuItem_Hide.Text = "隐藏";
+            this.MenuItem_Hide.Click += new System.EventHandler(this.MenuItem_Hide_Click);
+            // 
+            // MenuItem_Show
+            // 
+            this.MenuItem_Show.Name = "MenuItem_Show";
+            this.MenuItem_Show.Size = new System.Drawing.Size(98, 22);
+            this.MenuItem_Show.Text = "显示";
+            this.MenuItem_Show.Click += new System.EventHandler(this.MenuItem_Show_Click);
+            // 
+            // MenuItem_Relax
+            // 
+            this.MenuItem_Relax.Name = "MenuItem_Relax";
+            this.MenuItem_Relax.Size = new System.Drawing.Size(98, 22);
+            this.MenuItem_Relax.Text = "休息";
+            this.MenuItem_Relax.Click += new System.EventHandler(this.MenuItem_Relax_Click);
+            // 
+            // MenuItem_Toggle
+            // 
+            this.MenuItem_Toggle.Name = "MenuItem_Toggle";
+            this.MenuItem_Toggle.Size = new System.Drawing.Size(98, 22);
+            this.MenuItem_Toggle.Text = "切换";
+            this.MenuItem_Toggle.Click += new System.EventHandler(this.MenuItem_Toggle_Click);
+            // 
+            // MenuItem_Quit
+            // 
+            this.MenuItem_Quit.Name = "MenuItem_Quit";
+            this.MenuItem_Quit.Size = new System.Drawing.Size(98, 22);
+            this.MenuItem_Quit.Text = "退出";
+            this.MenuItem_Quit.Click += new System.EventHandler(this.MenuItem_Quit_Click);
+            // 
+            // MainForm
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 15F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackgroundImage = global::EyeGuard.Properties.Resources.go_ahead;
+            this.ClientSize = new System.Drawing.Size(725, 900);
+            this.Controls.Add(this.AboutButton);
+            this.Controls.Add(this.DisableButton);
+            this.Controls.Add(this.RelaxButton);
+            this.Controls.Add(this.SettingButton);
+            this.Cursor = System.Windows.Forms.Cursors.Default;
+            this.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.Name = "MainForm";
+            this.ShowInTaskbar = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "EyeGuard！路还很长，歇会儿，再出发~";
+            this.WindowState = System.Windows.Forms.FormWindowState.Minimized;
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainForm_FormClosing);
+            this.Load += new System.EventHandler(this.MainForm_Load);
+            this.IconContextMenuStrip.ResumeLayout(false);
+            this.ResumeLayout(false);
 
         }
 
