@@ -16,21 +16,33 @@ namespace EyeGuard
 		private Timer notifyTimer;
 		private static string[] disableBtnTextes = { "暂停", "恢复" };
 
-		private int WorkingMinute { get; set; }
+		private int WorkingMinute
+		{
+			get { return Properties.Settings.Default.workingTime; }
+		}
 		private int WorkingMilliSeconds
 		{
 			get { return WorkingMinute * 60 * 1000; }
 		}
 
-		private int RelaxMinute { get; set; }
+		private int RelaxMinute
+		{
+			get { return Properties.Settings.Default.relaxTime; }
+		}
 		private int RelaxMilliSeconds
 		{
 			get { return RelaxMinute * 60 * 1000; }
 		}
 
-		private int DailyLimitHour { get; set; }
+		private int DailyLimitHour
+		{
+			get { return Properties.Settings.Default.dailyLimitTime; }
+		}
 
-		private int DelayRelaxMinute { get; set; }
+		private int DelayRelaxMinute
+		{
+			get { return Properties.Settings.Default.delayRelaxTime; }
+		}
 		private int DelayRelaxMilliSeconds
 		{
 			get { return DelayRelaxMinute * 60 * 1000; }
@@ -46,8 +58,6 @@ namespace EyeGuard
 			disableFlag = false;
 			SetDisableBtnText();
 			SetToggleMenuItemText();
-
-			LoadSetting();
 
 			// start the notify timer
 			notifyTimer = new Timer();
@@ -73,7 +83,7 @@ namespace EyeGuard
 
 		private void SettingButton_Click(object sender, EventArgs e)
 		{
-			using (var settingForm = new SettingForm(this) { StartPosition = FormStartPosition.CenterParent })
+			using (var settingForm = new SettingForm() { StartPosition = FormStartPosition.CenterParent })
 			{
 				settingForm.ShowDialog(this);
 				settingForm.Close();
@@ -168,19 +178,6 @@ namespace EyeGuard
 				var notifyForm = new NotifyForm(screen);
 				notifyForm.Show(this);
 			}
-		}
-
-		private void LoadSetting()
-		{
-			WorkingMinute = Properties.Settings.Default.workingTime;
-			RelaxMinute = Properties.Settings.Default.relaxTime;
-			DailyLimitHour = Properties.Settings.Default.dailyLimitTime;
-			DelayRelaxMinute = Properties.Settings.Default.delayRelaxTime;
-		}
-
-		public void ReloadSetting()
-		{
-			LoadSetting();
 		}
 
 		private void ShowMainForm()
