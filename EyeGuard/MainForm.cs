@@ -13,13 +13,24 @@ namespace EyeGuard
 	public partial class MainForm : Form
 	{
 		private bool disableFlag;
-		private int workingTime; // minute
-		private int dailyLimitTime; // hour
 		private Timer notifyTimer;
 		private static string[] disableBtnTextes = { "暂停", "恢复" };
 
-		private int DelayRelaxMinute { get; set; }
+		private int WorkingMinute { get; set; }
+		private int WorkingMilliSeconds
+		{
+			get { return WorkingMinute * 60 * 1000; }
+		}
 
+		private int RelaxMinute { get; set; }
+		private int RelaxMilliSeconds
+		{
+			get { return RelaxMinute * 60 * 1000; }
+		}
+
+		private int DailyLimitHour { get; set; }
+
+		private int DelayRelaxMinute { get; set; }
 		private int DelayRelaxMilliSeconds
 		{
 			get { return DelayRelaxMinute * 60 * 1000; }
@@ -41,7 +52,7 @@ namespace EyeGuard
 			// start the notify timer
 			notifyTimer = new Timer();
 			notifyTimer.Tick += new EventHandler(TimerEventProcessor);
-			notifyTimer.Interval = workingTime;
+			notifyTimer.Interval = WorkingMilliSeconds;
 			notifyTimer.Start();
 		}
 
@@ -102,7 +113,7 @@ namespace EyeGuard
 		{
 			if (interval <= 0)
 			{
-				notifyTimer.Interval = workingTime;
+				notifyTimer.Interval = WorkingMilliSeconds;
 			}
 			else
 			{
@@ -170,8 +181,9 @@ namespace EyeGuard
 
 		private void LoadSetting()
 		{
-			workingTime = Properties.Settings.Default.workingTime * 60 * 1000; // minute
-			dailyLimitTime = Properties.Settings.Default.dailyLimitTime * 60 * 60 * 1000; // hour
+			WorkingMinute = Properties.Settings.Default.workingTime;
+			RelaxMinute = Properties.Settings.Default.relaxTime;
+			DailyLimitHour = Properties.Settings.Default.dailyLimitTime;
 			DelayRelaxMinute = Properties.Settings.Default.delayRelaxTime;
 		}
 
