@@ -12,14 +12,11 @@ namespace EyeGuard
 {
 	public partial class SettingForm : Form
 	{
-		private MainForm mainForm;
 		private const string registerSubKey = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run";
 
-		public SettingForm(MainForm mainForm)
+		public SettingForm()
 		{
 			InitializeComponent();
-
-			this.mainForm = mainForm;
 		}
 
 		private void SettingForm_Load(object sender, EventArgs e)
@@ -44,8 +41,6 @@ namespace EyeGuard
 			Properties.Settings.Default.dailyLimitTime = dailyLimitTime;
 			Properties.Settings.Default.delayRelaxTime = delayRelaxTime;
 			Properties.Settings.Default.Save();
-
-			mainForm.ReloadSetting();
 
 			this.Close();
 		}
