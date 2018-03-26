@@ -13,10 +13,17 @@ namespace EyeGuard
 	public partial class MainForm : Form
 	{
 		private bool disableFlag;
-		private int workingTime;
-		private int dailyLimitTime;
+		private int workingTime; // minute
+		private int dailyLimitTime; // hour
 		private Timer notifyTimer;
 		private static string[] disableBtnTextes = { "暂停", "恢复" };
+
+		private int DelayRelaxMinute { get; set; }
+
+		private int DelayRelaxMilliSeconds
+		{
+			get { return DelayRelaxMinute * 60 * 1000; }
+		}
 
 		public MainForm()
 		{
@@ -132,14 +139,14 @@ namespace EyeGuard
 
 			using (var dummyForm = new Form() { TopMost = true })
 			{
-				if (MessageBox.Show(dummyForm, $"休息？（是）立即休息；（否）延后一分钟", "休息提示",
+				if (MessageBox.Show(dummyForm, $"休息？（是）立即休息；（否）延后{DelayRelaxMinute}分钟", "休息提示",
 					MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 				{
 					RelaxRightNow();
 				}
 				else
 				{
-					EnableNotifyTimer(60 * 1000); // delay for one minute
+					EnableNotifyTimer(DelayRelaxMilliSeconds);
 				}
 			}
 		}
@@ -165,6 +172,7 @@ namespace EyeGuard
 		{
 			workingTime = Properties.Settings.Default.workingTime * 60 * 1000; // minute
 			dailyLimitTime = Properties.Settings.Default.dailyLimitTime * 60 * 60 * 1000; // hour
+			DelayRelaxMinute = Properties.Settings.Default.delayRelaxTime;
 		}
 
 		public void ReloadSetting()

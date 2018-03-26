@@ -58,5 +58,17 @@ namespace EyeGuard.Properties {
                 this["dailyLimitTime"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1")]
+        public int delayRelaxTime {
+            get {
+                return ((int)(this["delayRelaxTime"]));
+            }
+            set {
+                this["delayRelaxTime"] = value;
+            }
+        }
     }
 }
