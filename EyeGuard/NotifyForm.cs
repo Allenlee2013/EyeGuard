@@ -19,6 +19,7 @@ namespace EyeGuard
 			InitializeComponent();
 
 			InitForm(screen);
+			InitTipsLabel(screen);
 			InitRelaxProgressBar(screen);
 		}
 
@@ -28,6 +29,13 @@ namespace EyeGuard
 			this.Location = new Point(screen.Bounds.Left, screen.Bounds.Top);
 			this.FormBorderStyle = FormBorderStyle.None;
 			this.WindowState = FormWindowState.Maximized;
+		}
+
+		private void InitTipsLabel(Screen screen)
+		{
+			var x = 0 + screen.Bounds.Width / 2 - TipsLabel.Width / 2;
+			var y = screen.Bounds.Height * 1 / 3 - TipsLabel.Height / 2;
+			TipsLabel.Location = new Point(x, y); // offset to parent window
 		}
 
 		private void InitRelaxProgressBar(Screen screen)
