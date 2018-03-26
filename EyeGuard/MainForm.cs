@@ -52,8 +52,7 @@ namespace EyeGuard
 			// start the notify timer
 			notifyTimer = new Timer();
 			notifyTimer.Tick += new EventHandler(TimerEventProcessor);
-			notifyTimer.Interval = WorkingMilliSeconds;
-			notifyTimer.Start();
+			EnableNotifyTimer(WorkingMilliSeconds);
 		}
 
 		private void SetDisableBtnText()
@@ -109,17 +108,9 @@ namespace EyeGuard
 			}
 		}
 
-		private void EnableNotifyTimer(int interval = 0)
+		private void EnableNotifyTimer(int interval)
 		{
-			if (interval <= 0)
-			{
-				notifyTimer.Interval = WorkingMilliSeconds;
-			}
-			else
-			{
-				notifyTimer.Interval = interval;
-			}
-
+			notifyTimer.Interval = interval;
 			notifyTimer.Enabled = true;
 		}
 
@@ -140,7 +131,7 @@ namespace EyeGuard
 			}
 			else
 			{
-				EnableNotifyTimer();
+				EnableNotifyTimer(WorkingMilliSeconds);
 			}
 		}
 
@@ -166,7 +157,7 @@ namespace EyeGuard
 		{
 			DisableNotifyTimer();
 			ShowNotifyForm();
-			EnableNotifyTimer();
+			EnableNotifyTimer(WorkingMilliSeconds + RelaxMilliSeconds);
 		}
 
 		private void ShowNotifyForm()
