@@ -27,6 +27,8 @@ namespace EyeGuard
 			workingTimeComboBox.Text = Properties.Settings.Default.workingTime.ToString();
 			relaxTimeComboBox.Text = Properties.Settings.Default.relaxTime.ToString();
 			dailyLimitTimeComboBox.Text = Properties.Settings.Default.dailyLimitTime.ToString();
+			delayRelaxTimeComboBox.Text = Properties.Settings.Default.delayRelaxTime.ToString();
+			
 			StartupCheckBox.Checked = IsSetStartUp();
 		}
 
@@ -35,10 +37,12 @@ namespace EyeGuard
 			var workingTime = Convert.ToInt32(workingTimeComboBox.Text);
 			var relaxTime = Convert.ToInt32(relaxTimeComboBox.Text);
 			var dailyLimitTime = Convert.ToInt32(dailyLimitTimeComboBox.Text);
+			var delayRelaxTime = Convert.ToInt32(delayRelaxTimeComboBox.Text);
 
 			Properties.Settings.Default.workingTime = workingTime;
 			Properties.Settings.Default.relaxTime = relaxTime;
 			Properties.Settings.Default.dailyLimitTime = dailyLimitTime;
+			Properties.Settings.Default.delayRelaxTime = delayRelaxTime;
 			Properties.Settings.Default.Save();
 
 			mainForm.ReloadSetting();
