@@ -134,6 +134,7 @@ namespace EyeGuard
 			disableFlag = !disableFlag;
 			SetDisableBtnText();
 			SetToggleMenuItemText();
+			ToggleIcon();
 
 			if (disableFlag)
 			{
@@ -142,6 +143,17 @@ namespace EyeGuard
 			else
 			{
 				EnableNotifyTimer(WorkingMilliSeconds);
+			}
+		}
+
+		private void ToggleIcon()
+		{
+			if (disableFlag)
+			{
+				this.EyeGuardIcon.Icon = Properties.Resources.EyeGuard_gray;
+			} else
+			{
+				this.EyeGuardIcon.Icon = Properties.Resources.EyeGuard_normal;
 			}
 		}
 
