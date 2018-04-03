@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -14,9 +15,11 @@ namespace EyeGuard
 	{
 		private bool disableFlag;
 		private Timer notifyTimer;
+		private Timer forceRelaxTimer;
 		private static string[] disableBtnTextes = { "暂停", "恢复" };
+        private int forceRelaxSec = 20;
 
-		private int WorkingMinute
+        private int WorkingMinute
 		{
 			get { return Properties.Settings.Default.workingTime; }
 		}
@@ -63,7 +66,12 @@ namespace EyeGuard
 			notifyTimer = new Timer();
 			notifyTimer.Tick += new EventHandler(TimerEventProcessor);
 			EnableNotifyTimer(WorkingMilliSeconds);
-		}
+
+            forceRelaxTimer = new Timer();
+            forceRelaxTimer.Tick += new EventHandler(ForceRelaxEventProcessor);
+            forceRelaxTimer.Interval = forceRelaxSec * 1000;
+            forceRelaxTimer.Enabled = false;
+        }
 
 		private void SetDisableBtnText()
 		{
@@ -163,19 +171,34 @@ namespace EyeGuard
 
 			using (var dummyForm = new Form() { TopMost = true })
 			{
-				if (MessageBox.Show(dummyForm, $"休息？（是）立即休息；（否）延后{DelayRelaxMinute}分钟", "休息提示",
-					MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                forceRelaxTimer.Start();
+
+                if (MessageBox.Show(dummyForm, $"{forceRelaxSec}秒后自动休息？\n\r（是）我知道了；（否）延后{DelayRelaxMinute * 60}秒", "休息提示",
+					MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
 				{
-					RelaxRightNow();
-				}
-				else
-				{
-					EnableNotifyTimer(DelayRelaxMilliSeconds);
-				}
-			}
+                    if (forceRelaxTimer.Enabled)
+                    {
+                        EnableNotifyTimer(DelayRelaxMilliSeconds);
+                        forceRelaxTimer.Stop();
+                    }
+                }
+            }
 		}
 
-		private void RelaxRightNow()
+		private void ForceRelaxEventProcessor(object sender, EventArgs e)
+        {
+            forceRelaxTimer.Stop();
+
+            IntPtr ptr = NativeMethods.FindWindow(null, "休息提示");
+            if (ptr != IntPtr.Zero)
+            {
+                IntPtr result;
+                NativeMethods.EndDialog(ptr, out result);
+            }
+            RelaxRightNow();
+        }
+
+        private void RelaxRightNow()
 		{
 			DisableNotifyTimer();
 			ShowNotifyForm();
@@ -245,5 +268,13 @@ namespace EyeGuard
 				HideMainForm();
 			}
 		}
-	}
+
+        internal static class NativeMethods
+        {
+            [System.Runtime.InteropServices.DllImport("user32.dll")]
+            internal static extern bool EndDialog(IntPtr hDlg, out IntPtr nResult);
+            [DllImport("user32.dll", SetLastError = true)]
+            internal static extern IntPtr FindWindow(string lpClassName, string lpWindowName);
+        }
+    }
 }
