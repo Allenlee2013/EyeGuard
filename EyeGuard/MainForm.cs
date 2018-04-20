@@ -169,6 +169,11 @@ namespace EyeGuard
 		{
 			DisableNotifyTimer();
 
+			if (disableFlag)
+			{
+				return;
+			}
+
 			using (var dummyForm = new Form() { TopMost = true })
 			{
                 forceRelaxTimer.Start();
