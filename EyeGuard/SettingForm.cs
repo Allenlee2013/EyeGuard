@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,7 +13,7 @@ namespace EyeGuard
 {
 	public partial class SettingForm : Form
 	{
-		private const string registerSubKey = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run";
+		private string exeName = "";
 
 		public SettingForm()
 		{
@@ -25,7 +26,9 @@ namespace EyeGuard
 			relaxTimeComboBox.Text = Properties.Settings.Default.relaxTime.ToString();
 			dailyLimitTimeComboBox.Text = Properties.Settings.Default.dailyLimitTime.ToString();
 			delayRelaxTimeComboBox.Text = Properties.Settings.Default.delayRelaxTime.ToString();
-			
+
+			exeName = Path.GetFileName(Application.ExecutablePath);
+
 			StartupCheckBox.Checked = IsSetStartUp();
 		}
 
@@ -52,53 +55,25 @@ namespace EyeGuard
 
 		private void StartupCheckBox_CheckedChanged(object sender, EventArgs e)
 		{
-			var isChecked = StartupCheckBox.Checked;
-			SetStartUp(isChecked);
-		}
-
-		private Microsoft.Win32.RegistryKey GetRKey()
-		{
-			return Microsoft.Win32.Registry.CurrentUser.OpenSubKey(registerSubKey, true);
-		}
-
-		private void GetRKeyAndPath(ref string keyName, ref string path)
-		{
-			path = Application.ExecutablePath;
-			keyName = path.Substring(path.LastIndexOf("\\") + 1);
-			keyName = keyName.Substring(0, keyName.LastIndexOf("."));
+			SetStartUp(StartupCheckBox.Checked);
 		}
 
 		private bool IsSetStartUp()
 		{
-			var keyName = "";
-			var path = "";
-			var Rkey = GetRKey();
-			GetRKeyAndPath(ref keyName, ref path);
-			var value = Rkey.GetValue(keyName, "");
-			return (value.ToString() != "");
+			//return ShortcutCreator.IsShortcutExistsOnStartup(exeName);
+			return ShortcutCreator.IsLaunchBatchFileExistsOnStartup(exeName);
 		}
 
 		private void SetStartUp(bool flag)
 		{
-			var keyName = "";
-			var path = "";
-			var Rkey = GetRKey();
-			GetRKeyAndPath(ref keyName, ref path);
-
 			if (flag)
 			{
-				if (Rkey == null)
-				{
-					Rkey = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(registerSubKey);
-				}
-				Rkey.SetValue(keyName, path);
-			}
-			else
+				//ShortcutCreator.CreateShortcutOnStartup(exeName, Application.ExecutablePath);
+				ShortcutCreator.CreateLaunchBatchFileOnStartup(exeName, Application.ExecutablePath);
+			} else
 			{
-				if (Rkey != null)
-				{
-					Rkey.DeleteValue(keyName, false);
-				}
+				//ShortcutCreator.DeleteShortcutOnStartup(exeName);
+				ShortcutCreator.DeleteLaunchBatchFileOnStartup(exeName);
 			}
 		}
 	}
