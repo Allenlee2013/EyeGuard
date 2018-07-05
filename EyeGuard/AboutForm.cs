@@ -13,7 +13,7 @@ namespace EyeGuard
 	public partial class AboutForm : Form
 	{
 		private const string brief = "定时提醒休息，保护视力势在必行！";
-		private const string version = "v0.4";
+		private const string version = "v0.5";
 		private const string author = "somebody";
 
 		public AboutForm()
