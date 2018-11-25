@@ -135,6 +135,7 @@ namespace EyeGuard
 		private void DisableNotifyTimer()
 		{
 			notifyTimer.Stop();
+            forceRelaxTimer.Stop();
 		}
 
 		private void ToggleDisableBtn()
