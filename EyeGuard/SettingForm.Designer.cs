@@ -30,6 +30,9 @@
 		{
 			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SettingForm));
 			this.timeSettingGroupBox = new System.Windows.Forms.GroupBox();
+			this.label6 = new System.Windows.Forms.Label();
+			this.delayRelaxTimeComboBox = new System.Windows.Forms.ComboBox();
+			this.label5 = new System.Windows.Forms.Label();
 			this.dailyLimitTimeComboBox = new System.Windows.Forms.ComboBox();
 			this.relaxTimeComboBox = new System.Windows.Forms.ComboBox();
 			this.workingTimeComboBox = new System.Windows.Forms.ComboBox();
@@ -41,9 +44,7 @@
 			this.NoopButton = new System.Windows.Forms.Button();
 			this.systemSettingGroupBox = new System.Windows.Forms.GroupBox();
 			this.StartupCheckBox = new System.Windows.Forms.CheckBox();
-			this.label5 = new System.Windows.Forms.Label();
-			this.delayRelaxTimeComboBox = new System.Windows.Forms.ComboBox();
-			this.label6 = new System.Windows.Forms.Label();
+			this.ForceRestCheckBox = new System.Windows.Forms.CheckBox();
 			this.timeSettingGroupBox.SuspendLayout();
 			this.systemSettingGroupBox.SuspendLayout();
 			this.SuspendLayout();
@@ -66,6 +67,47 @@
 			this.timeSettingGroupBox.TabIndex = 0;
 			this.timeSettingGroupBox.TabStop = false;
 			this.timeSettingGroupBox.Text = "时间设置";
+			// 
+			// label6
+			// 
+			this.label6.AutoSize = true;
+			this.label6.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.label6.Location = new System.Drawing.Point(152, 50);
+			this.label6.Name = "label6";
+			this.label6.Size = new System.Drawing.Size(29, 12);
+			this.label6.TabIndex = 9;
+			this.label6.Text = "分钟";
+			// 
+			// delayRelaxTimeComboBox
+			// 
+			this.delayRelaxTimeComboBox.DropDownWidth = 29;
+			this.delayRelaxTimeComboBox.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.delayRelaxTimeComboBox.FormattingEnabled = true;
+			this.delayRelaxTimeComboBox.Items.AddRange(new object[] {
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "10",
+            "15",
+            "20",
+            "25",
+            "30"});
+			this.delayRelaxTimeComboBox.Location = new System.Drawing.Point(108, 47);
+			this.delayRelaxTimeComboBox.Name = "delayRelaxTimeComboBox";
+			this.delayRelaxTimeComboBox.Size = new System.Drawing.Size(44, 20);
+			this.delayRelaxTimeComboBox.TabIndex = 8;
+			// 
+			// label5
+			// 
+			this.label5.AutoSize = true;
+			this.label5.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.label5.Location = new System.Drawing.Point(7, 50);
+			this.label5.Name = "label5";
+			this.label5.Size = new System.Drawing.Size(101, 12);
+			this.label5.TabIndex = 7;
+			this.label5.Text = "推迟休息，则延后";
 			// 
 			// dailyLimitTimeComboBox
 			// 
@@ -193,6 +235,7 @@
 			// 
 			// systemSettingGroupBox
 			// 
+			this.systemSettingGroupBox.Controls.Add(this.ForceRestCheckBox);
 			this.systemSettingGroupBox.Controls.Add(this.StartupCheckBox);
 			this.systemSettingGroupBox.Location = new System.Drawing.Point(12, 98);
 			this.systemSettingGroupBox.Name = "systemSettingGroupBox";
@@ -205,7 +248,7 @@
 			// 
 			this.StartupCheckBox.AutoSize = true;
 			this.StartupCheckBox.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.StartupCheckBox.Location = new System.Drawing.Point(9, 20);
+			this.StartupCheckBox.Location = new System.Drawing.Point(10, 21);
 			this.StartupCheckBox.Name = "StartupCheckBox";
 			this.StartupCheckBox.Size = new System.Drawing.Size(108, 16);
 			this.StartupCheckBox.TabIndex = 1;
@@ -213,46 +256,17 @@
 			this.StartupCheckBox.UseVisualStyleBackColor = true;
 			this.StartupCheckBox.CheckedChanged += new System.EventHandler(this.StartupCheckBox_CheckedChanged);
 			// 
-			// label5
+			// ForceRestCheckBox
 			// 
-			this.label5.AutoSize = true;
-			this.label5.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.label5.Location = new System.Drawing.Point(7, 50);
-			this.label5.Name = "label5";
-			this.label5.Size = new System.Drawing.Size(101, 12);
-			this.label5.TabIndex = 7;
-			this.label5.Text = "推迟休息，则延后";
-			// 
-			// delayRelaxTimeComboBox
-			// 
-			this.delayRelaxTimeComboBox.DropDownWidth = 29;
-			this.delayRelaxTimeComboBox.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.delayRelaxTimeComboBox.FormattingEnabled = true;
-			this.delayRelaxTimeComboBox.Items.AddRange(new object[] {
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "10",
-            "15",
-            "20",
-            "25",
-            "30"});
-			this.delayRelaxTimeComboBox.Location = new System.Drawing.Point(108, 47);
-			this.delayRelaxTimeComboBox.Name = "delayRelaxTimeComboBox";
-			this.delayRelaxTimeComboBox.Size = new System.Drawing.Size(44, 20);
-			this.delayRelaxTimeComboBox.TabIndex = 8;
-			// 
-			// label6
-			// 
-			this.label6.AutoSize = true;
-			this.label6.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.label6.Location = new System.Drawing.Point(152, 50);
-			this.label6.Name = "label6";
-			this.label6.Size = new System.Drawing.Size(29, 12);
-			this.label6.TabIndex = 9;
-			this.label6.Text = "分钟";
+			this.ForceRestCheckBox.AutoSize = true;
+			this.ForceRestCheckBox.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.ForceRestCheckBox.Location = new System.Drawing.Point(125, 21);
+			this.ForceRestCheckBox.Name = "ForceRestCheckBox";
+			this.ForceRestCheckBox.Size = new System.Drawing.Size(108, 16);
+			this.ForceRestCheckBox.TabIndex = 2;
+			this.ForceRestCheckBox.Text = "强制进入休息？";
+			this.ForceRestCheckBox.UseVisualStyleBackColor = true;
+			this.ForceRestCheckBox.CheckedChanged += new System.EventHandler(this.ForceRestCheckBox_CheckedChanged);
 			// 
 			// SettingForm
 			// 
@@ -298,5 +312,6 @@
 		private System.Windows.Forms.ComboBox delayRelaxTimeComboBox;
 		private System.Windows.Forms.Label label5;
 		private System.Windows.Forms.Label label6;
+		private System.Windows.Forms.CheckBox ForceRestCheckBox;
 	}
 }

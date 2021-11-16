@@ -50,6 +50,10 @@ namespace EyeGuard
 		{
 			get { return DelayRelaxMinute * 60 * 1000; }
 		}
+		private bool ForceRestFlag
+		{
+			get { return Properties.Settings.Default.forceRestFlag; }
+		}
 
 		public MainForm()
 		{
@@ -175,20 +179,24 @@ namespace EyeGuard
 				return;
 			}
 
-			using (var dummyForm = new Form() { TopMost = true })
-			{
-                forceRelaxTimer.Start();
-
-                if (MessageBox.Show(dummyForm, $"{forceRelaxSec}秒后自动休息？\n\r（是）我知道了；（否）延后{DelayRelaxMinute * 60}秒", "休息提示",
-					MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+			if (ForceRestFlag) {
+				RelaxRightNow();
+			} else {
+				using (var dummyForm = new Form() { TopMost = true })
 				{
-                    if (forceRelaxTimer.Enabled)
-                    {
-                        EnableNotifyTimer(DelayRelaxMilliSeconds);
-                        forceRelaxTimer.Stop();
-                    }
-                }
-            }
+					forceRelaxTimer.Start();
+
+					if (MessageBox.Show(dummyForm, $"{forceRelaxSec}秒后自动休息？\n\r（是）我知道了；（否）延后{DelayRelaxMinute * 60}秒", "休息提示",
+						MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+					{
+						if (forceRelaxTimer.Enabled)
+						{
+							EnableNotifyTimer(DelayRelaxMilliSeconds);
+							forceRelaxTimer.Stop();
+						}
+					}
+				}
+			}
 		}
 
 		private void ForceRelaxEventProcessor(object sender, EventArgs e)

@@ -26,6 +26,7 @@ namespace EyeGuard
 			dailyLimitTimeComboBox.Text = Properties.Settings.Default.dailyLimitTime.ToString();
 			delayRelaxTimeComboBox.Text = Properties.Settings.Default.delayRelaxTime.ToString();
 			
+			ForceRestCheckBox.Checked = Properties.Settings.Default.forceRestFlag;
 			StartupCheckBox.Checked = IsSetStartUp();
 		}
 
@@ -35,11 +36,13 @@ namespace EyeGuard
 			var relaxTime = Convert.ToInt32(relaxTimeComboBox.Text);
 			var dailyLimitTime = Convert.ToInt32(dailyLimitTimeComboBox.Text);
 			var delayRelaxTime = Convert.ToInt32(delayRelaxTimeComboBox.Text);
+			var forceRestFlag = Convert.ToBoolean(ForceRestCheckBox.Checked);
 
 			Properties.Settings.Default.workingTime = workingTime;
 			Properties.Settings.Default.relaxTime = relaxTime;
 			Properties.Settings.Default.dailyLimitTime = dailyLimitTime;
 			Properties.Settings.Default.delayRelaxTime = delayRelaxTime;
+			Properties.Settings.Default.forceRestFlag = forceRestFlag;
 			Properties.Settings.Default.Save();
 
 			this.Close();
@@ -100,6 +103,11 @@ namespace EyeGuard
 					Rkey.DeleteValue(keyName, false);
 				}
 			}
+		}
+
+		private void ForceRestCheckBox_CheckedChanged(object sender, EventArgs e)
+		{
+			// nothing to do
 		}
 	}
 }
