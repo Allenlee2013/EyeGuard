@@ -2,16 +2,16 @@
 <SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="EyeGuard.Properties" GeneratedClassName="Settings">
   <Profiles />
   <Settings>
-    <Setting Name="workingTime" Type="System.Int32" Scope="User">
+    <Setting Name="workingMinutes" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">60</Value>
     </Setting>
-    <Setting Name="relaxTime" Type="System.Int32" Scope="User">
+    <Setting Name="relaxMinutes" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">2</Value>
     </Setting>
-    <Setting Name="dailyLimitTime" Type="System.Int32" Scope="User">
+    <Setting Name="dailyLimitHours" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">8</Value>
     </Setting>
-    <Setting Name="delayRelaxTime" Type="System.Int32" Scope="User">
+    <Setting Name="delayRelaxMinutes" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">1</Value>
     </Setting>
     <Setting Name="forceRestFlag" Type="System.Boolean" Scope="User">

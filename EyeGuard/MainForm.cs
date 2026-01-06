@@ -1,12 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace EyeGuard
@@ -16,43 +9,21 @@ namespace EyeGuard
 		private bool disableFlag;
 		private Timer notifyTimer;
 		private Timer forceRelaxTimer;
-		private static string[] disableBtnTextes = { "暂停", "恢复" };
-        private int forceRelaxSec = 20;
+        private const string TextPause = "暂停";
+        private const string TextResume = "恢复";
+        private const string MsgRelaxTitle = "休息";
+        private const string MsgRelaxQuestion = "立即休息？";
+        private const string MsgToggleTitle = "切换";
+        private const string MsgToggleQuestionFormat = "确定要{0}？";
+        private const string MsgRestPromptTitle = "休息提示";
+        private const string MsgRestPromptContentFormat = "{0}秒后自动休息？\r\n（是）我知道了；（否）延后{1}秒";
+        private const int ForceRelaxSeconds = 20;
 
-        private int WorkingMinute
-		{
-			get { return Properties.Settings.Default.workingTime; }
-		}
-		private int WorkingMilliSeconds
-		{
-			get { return WorkingMinute * 60 * 1000; }
-		}
+		private static readonly string[] disableBtnTexts = {TextPause, TextResume};
 
-		private int RelaxMinute
+		private bool ForceRelaxFlag
 		{
-			get { return Properties.Settings.Default.relaxTime; }
-		}
-		private int RelaxMilliSeconds
-		{
-			get { return RelaxMinute * 60 * 1000; }
-		}
-
-		private int DailyLimitHour
-		{
-			get { return Properties.Settings.Default.dailyLimitTime; }
-		}
-
-		private int DelayRelaxMinute
-		{
-			get { return Properties.Settings.Default.delayRelaxTime; }
-		}
-		private int DelayRelaxMilliSeconds
-		{
-			get { return DelayRelaxMinute * 60 * 1000; }
-		}
-		private bool ForceRestFlag
-		{
-			get { return Properties.Settings.Default.forceRestFlag; }
+			get { return SettingsHelper.ForceRelaxFlag; }
 		}
 
 		public MainForm()
@@ -69,11 +40,11 @@ namespace EyeGuard
 			// start the notify timer
 			notifyTimer = new Timer();
 			notifyTimer.Tick += new EventHandler(TimerEventProcessor);
-			EnableNotifyTimer(WorkingMilliSeconds);
+			EnableNotifyTimer(SettingsHelper.WorkingMilliseconds);
 
             forceRelaxTimer = new Timer();
             forceRelaxTimer.Tick += new EventHandler(ForceRelaxEventProcessor);
-            forceRelaxTimer.Interval = forceRelaxSec * 1000;
+            forceRelaxTimer.Interval = TimeHelper.SecondsToMilliseconds(ForceRelaxSeconds);
             forceRelaxTimer.Enabled = false;
         }
 
@@ -90,7 +61,7 @@ namespace EyeGuard
 		private string GetDisableBtnText()
 		{
 			var idx = Convert.ToInt16(disableFlag);
-			return disableBtnTextes[idx];
+			return disableBtnTexts[idx];
 		}
 
 		private void SettingButton_Click(object sender, EventArgs e)
@@ -104,7 +75,7 @@ namespace EyeGuard
 
 		private void RelaxButton_Click(object sender, EventArgs e)
 		{
-			if (MessageBox.Show("立即休息？", "休息",
+			if (MessageBox.Show(MsgRelaxQuestion, MsgRelaxTitle,
 				MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 			{
 				RelaxRightNow();
@@ -123,7 +94,7 @@ namespace EyeGuard
 		private void DisableButton_Click(object sender, EventArgs e)
 		{
 			var disableBtnText = GetDisableBtnText();
-			if (MessageBox.Show($"确定要{disableBtnText}？", "切换",
+			if (MessageBox.Show(string.Format(MsgToggleQuestionFormat, disableBtnText), MsgToggleTitle,
 				MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 			{
 				ToggleDisableBtn();
@@ -155,7 +126,7 @@ namespace EyeGuard
 			}
 			else
 			{
-				EnableNotifyTimer(WorkingMilliSeconds);
+				EnableNotifyTimer(SettingsHelper.WorkingMilliseconds);
 			}
 		}
 
@@ -179,19 +150,20 @@ namespace EyeGuard
 				return;
 			}
 
-			if (ForceRestFlag) {
+			if (ForceRelaxFlag) {
 				RelaxRightNow();
 			} else {
 				using (var dummyForm = new Form() { TopMost = true })
 				{
 					forceRelaxTimer.Start();
 
-					if (MessageBox.Show(dummyForm, $"{forceRelaxSec}秒后自动休息？\n\r（是）我知道了；（否）延后{DelayRelaxMinute * 60}秒", "休息提示",
-						MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+                    var title = MsgRestPromptTitle;
+                    var content = string.Format(MsgRestPromptContentFormat, ForceRelaxSeconds, SettingsHelper.DelayRelaxSeconds);
+					if (MessageBox.Show(dummyForm, content, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
 					{
 						if (forceRelaxTimer.Enabled)
 						{
-							EnableNotifyTimer(DelayRelaxMilliSeconds);
+							EnableNotifyTimer(SettingsHelper.DelayRelaxMilliseconds);
 							forceRelaxTimer.Stop();
 						}
 					}
@@ -203,7 +175,7 @@ namespace EyeGuard
         {
             forceRelaxTimer.Stop();
 
-            IntPtr ptr = NativeMethods.FindWindow(null, "休息提示");
+            IntPtr ptr = NativeMethods.FindWindow(null, MsgRestPromptTitle);
             if (ptr != IntPtr.Zero)
             {
                 IntPtr result;
@@ -216,7 +188,7 @@ namespace EyeGuard
 		{
 			DisableNotifyTimer();
 			ShowNotifyForm();
-			EnableNotifyTimer(WorkingMilliSeconds + RelaxMilliSeconds);
+			EnableNotifyTimer(SettingsHelper.WorkingMilliseconds + SettingsHelper.RelaxMilliseconds);
 		}
 
 		private void ShowNotifyForm()
@@ -283,12 +255,11 @@ namespace EyeGuard
 			}
 		}
 
-        internal static class NativeMethods
+        protected override void OnFormClosed(FormClosedEventArgs e)
         {
-            [System.Runtime.InteropServices.DllImport("user32.dll")]
-            internal static extern bool EndDialog(IntPtr hDlg, out IntPtr nResult);
-            [DllImport("user32.dll", SetLastError = true)]
-            internal static extern IntPtr FindWindow(string lpClassName, string lpWindowName);
+            base.OnFormClosed(e);
+            notifyTimer.Dispose();
+            forceRelaxTimer.Dispose();
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿namespace EyeGuard
+namespace EyeGuard
 {
 	partial class SettingForm
 	{
@@ -31,11 +31,11 @@
 			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SettingForm));
 			this.timeSettingGroupBox = new System.Windows.Forms.GroupBox();
 			this.label6 = new System.Windows.Forms.Label();
-			this.delayRelaxTimeComboBox = new System.Windows.Forms.ComboBox();
+			this.delayRelaxMinutesComboBox = new System.Windows.Forms.ComboBox();
 			this.label5 = new System.Windows.Forms.Label();
-			this.dailyLimitTimeComboBox = new System.Windows.Forms.ComboBox();
-			this.relaxTimeComboBox = new System.Windows.Forms.ComboBox();
-			this.workingTimeComboBox = new System.Windows.Forms.ComboBox();
+			this.dailyLimitHoursComboBox = new System.Windows.Forms.ComboBox();
+			this.relaxMinutesComboBox = new System.Windows.Forms.ComboBox();
+			this.workingMinutesComboBox = new System.Windows.Forms.ComboBox();
 			this.label4 = new System.Windows.Forms.Label();
 			this.label3 = new System.Windows.Forms.Label();
 			this.label2 = new System.Windows.Forms.Label();
@@ -44,7 +44,7 @@
 			this.NoopButton = new System.Windows.Forms.Button();
 			this.systemSettingGroupBox = new System.Windows.Forms.GroupBox();
 			this.StartupCheckBox = new System.Windows.Forms.CheckBox();
-			this.ForceRestCheckBox = new System.Windows.Forms.CheckBox();
+			this.forceRelaxCheckBox = new System.Windows.Forms.CheckBox();
 			this.timeSettingGroupBox.SuspendLayout();
 			this.systemSettingGroupBox.SuspendLayout();
 			this.SuspendLayout();
@@ -52,11 +52,11 @@
 			// timeSettingGroupBox
 			// 
 			this.timeSettingGroupBox.Controls.Add(this.label6);
-			this.timeSettingGroupBox.Controls.Add(this.delayRelaxTimeComboBox);
+			this.timeSettingGroupBox.Controls.Add(this.delayRelaxMinutesComboBox);
 			this.timeSettingGroupBox.Controls.Add(this.label5);
-			this.timeSettingGroupBox.Controls.Add(this.dailyLimitTimeComboBox);
-			this.timeSettingGroupBox.Controls.Add(this.relaxTimeComboBox);
-			this.timeSettingGroupBox.Controls.Add(this.workingTimeComboBox);
+			this.timeSettingGroupBox.Controls.Add(this.dailyLimitHoursComboBox);
+			this.timeSettingGroupBox.Controls.Add(this.relaxMinutesComboBox);
+			this.timeSettingGroupBox.Controls.Add(this.workingMinutesComboBox);
 			this.timeSettingGroupBox.Controls.Add(this.label4);
 			this.timeSettingGroupBox.Controls.Add(this.label3);
 			this.timeSettingGroupBox.Controls.Add(this.label2);
@@ -78,12 +78,12 @@
 			this.label6.TabIndex = 9;
 			this.label6.Text = "分钟";
 			// 
-			// delayRelaxTimeComboBox
+			// delayRelaxMinutesComboBox
 			// 
-			this.delayRelaxTimeComboBox.DropDownWidth = 29;
-			this.delayRelaxTimeComboBox.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.delayRelaxTimeComboBox.FormattingEnabled = true;
-			this.delayRelaxTimeComboBox.Items.AddRange(new object[] {
+			this.delayRelaxMinutesComboBox.DropDownWidth = 29;
+			this.delayRelaxMinutesComboBox.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.delayRelaxMinutesComboBox.FormattingEnabled = true;
+			this.delayRelaxMinutesComboBox.Items.AddRange(new object[] {
             "1",
             "2",
             "3",
@@ -94,10 +94,10 @@
             "20",
             "25",
             "30"});
-			this.delayRelaxTimeComboBox.Location = new System.Drawing.Point(108, 47);
-			this.delayRelaxTimeComboBox.Name = "delayRelaxTimeComboBox";
-			this.delayRelaxTimeComboBox.Size = new System.Drawing.Size(44, 20);
-			this.delayRelaxTimeComboBox.TabIndex = 8;
+			this.delayRelaxMinutesComboBox.Location = new System.Drawing.Point(108, 47);
+			this.delayRelaxMinutesComboBox.Name = "delayRelaxMinutesComboBox";
+			this.delayRelaxMinutesComboBox.Size = new System.Drawing.Size(44, 20);
+			this.delayRelaxMinutesComboBox.TabIndex = 8;
 			// 
 			// label5
 			// 
@@ -109,26 +109,26 @@
 			this.label5.TabIndex = 7;
 			this.label5.Text = "推迟休息，则延后";
 			// 
-			// dailyLimitTimeComboBox
+			// dailyLimitHoursComboBox
 			// 
-			this.dailyLimitTimeComboBox.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.dailyLimitTimeComboBox.FormattingEnabled = true;
-			this.dailyLimitTimeComboBox.Items.AddRange(new object[] {
+			this.dailyLimitHoursComboBox.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.dailyLimitHoursComboBox.FormattingEnabled = true;
+			this.dailyLimitHoursComboBox.Items.AddRange(new object[] {
             "6",
             "8",
             "12",
             "14",
             "16"});
-			this.dailyLimitTimeComboBox.Location = new System.Drawing.Point(265, 18);
-			this.dailyLimitTimeComboBox.Name = "dailyLimitTimeComboBox";
-			this.dailyLimitTimeComboBox.Size = new System.Drawing.Size(44, 20);
-			this.dailyLimitTimeComboBox.TabIndex = 6;
+			this.dailyLimitHoursComboBox.Location = new System.Drawing.Point(265, 18);
+			this.dailyLimitHoursComboBox.Name = "dailyLimitHoursComboBox";
+			this.dailyLimitHoursComboBox.Size = new System.Drawing.Size(44, 20);
+			this.dailyLimitHoursComboBox.TabIndex = 6;
 			// 
-			// relaxTimeComboBox
+			// relaxMinutesComboBox
 			// 
-			this.relaxTimeComboBox.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.relaxTimeComboBox.FormattingEnabled = true;
-			this.relaxTimeComboBox.Items.AddRange(new object[] {
+			this.relaxMinutesComboBox.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.relaxMinutesComboBox.FormattingEnabled = true;
+			this.relaxMinutesComboBox.Items.AddRange(new object[] {
             "1",
             "2",
             "3",
@@ -143,17 +143,17 @@
             "20",
             "25",
             "30"});
-			this.relaxTimeComboBox.Location = new System.Drawing.Point(150, 18);
-			this.relaxTimeComboBox.Name = "relaxTimeComboBox";
-			this.relaxTimeComboBox.Size = new System.Drawing.Size(44, 20);
-			this.relaxTimeComboBox.TabIndex = 5;
+			this.relaxMinutesComboBox.Location = new System.Drawing.Point(150, 18);
+			this.relaxMinutesComboBox.Name = "relaxMinutesComboBox";
+			this.relaxMinutesComboBox.Size = new System.Drawing.Size(44, 20);
+			this.relaxMinutesComboBox.TabIndex = 5;
 			// 
-			// workingTimeComboBox
+			// workingMinutesComboBox
 			// 
-			this.workingTimeComboBox.DropDownWidth = 29;
-			this.workingTimeComboBox.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.workingTimeComboBox.FormattingEnabled = true;
-			this.workingTimeComboBox.Items.AddRange(new object[] {
+			this.workingMinutesComboBox.DropDownWidth = 29;
+			this.workingMinutesComboBox.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.workingMinutesComboBox.FormattingEnabled = true;
+			this.workingMinutesComboBox.Items.AddRange(new object[] {
             "10",
             "20",
             "30",
@@ -166,10 +166,10 @@
             "100",
             "110",
             "120"});
-			this.workingTimeComboBox.Location = new System.Drawing.Point(48, 18);
-			this.workingTimeComboBox.Name = "workingTimeComboBox";
-			this.workingTimeComboBox.Size = new System.Drawing.Size(44, 20);
-			this.workingTimeComboBox.TabIndex = 4;
+			this.workingMinutesComboBox.Location = new System.Drawing.Point(48, 18);
+			this.workingMinutesComboBox.Name = "workingMinutesComboBox";
+			this.workingMinutesComboBox.Size = new System.Drawing.Size(44, 20);
+			this.workingMinutesComboBox.TabIndex = 4;
 			// 
 			// label4
 			// 
@@ -235,7 +235,7 @@
 			// 
 			// systemSettingGroupBox
 			// 
-			this.systemSettingGroupBox.Controls.Add(this.ForceRestCheckBox);
+			this.systemSettingGroupBox.Controls.Add(this.forceRelaxCheckBox);
 			this.systemSettingGroupBox.Controls.Add(this.StartupCheckBox);
 			this.systemSettingGroupBox.Location = new System.Drawing.Point(12, 98);
 			this.systemSettingGroupBox.Name = "systemSettingGroupBox";
@@ -256,17 +256,17 @@
 			this.StartupCheckBox.UseVisualStyleBackColor = true;
 			this.StartupCheckBox.CheckedChanged += new System.EventHandler(this.StartupCheckBox_CheckedChanged);
 			// 
-			// ForceRestCheckBox
+			// forceRelaxCheckBox
 			// 
-			this.ForceRestCheckBox.AutoSize = true;
-			this.ForceRestCheckBox.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.ForceRestCheckBox.Location = new System.Drawing.Point(125, 21);
-			this.ForceRestCheckBox.Name = "ForceRestCheckBox";
-			this.ForceRestCheckBox.Size = new System.Drawing.Size(108, 16);
-			this.ForceRestCheckBox.TabIndex = 2;
-			this.ForceRestCheckBox.Text = "强制进入休息？";
-			this.ForceRestCheckBox.UseVisualStyleBackColor = true;
-			this.ForceRestCheckBox.CheckedChanged += new System.EventHandler(this.ForceRestCheckBox_CheckedChanged);
+			this.forceRelaxCheckBox.AutoSize = true;
+			this.forceRelaxCheckBox.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.forceRelaxCheckBox.Location = new System.Drawing.Point(125, 21);
+			this.forceRelaxCheckBox.Name = "forceRelaxCheckBox";
+			this.forceRelaxCheckBox.Size = new System.Drawing.Size(108, 16);
+			this.forceRelaxCheckBox.TabIndex = 2;
+			this.forceRelaxCheckBox.Text = "强制进入休息？";
+			this.forceRelaxCheckBox.UseVisualStyleBackColor = true;
+			this.forceRelaxCheckBox.CheckedChanged += new System.EventHandler(this.ForceRelaxCheckBox_CheckedChanged);
 			// 
 			// SettingForm
 			// 
@@ -302,16 +302,16 @@
 		private System.Windows.Forms.Label label2;
 		private System.Windows.Forms.Label label3;
 		private System.Windows.Forms.Label label4;
-		private System.Windows.Forms.ComboBox workingTimeComboBox;
-		private System.Windows.Forms.ComboBox relaxTimeComboBox;
-		private System.Windows.Forms.ComboBox dailyLimitTimeComboBox;
+		private System.Windows.Forms.ComboBox workingMinutesComboBox;
+		private System.Windows.Forms.ComboBox relaxMinutesComboBox;
+		private System.Windows.Forms.ComboBox dailyLimitHoursComboBox;
 		private System.Windows.Forms.Button SaveButton;
 		private System.Windows.Forms.Button NoopButton;
 		private System.Windows.Forms.GroupBox systemSettingGroupBox;
 		private System.Windows.Forms.CheckBox StartupCheckBox;
-		private System.Windows.Forms.ComboBox delayRelaxTimeComboBox;
+		private System.Windows.Forms.ComboBox delayRelaxMinutesComboBox;
 		private System.Windows.Forms.Label label5;
 		private System.Windows.Forms.Label label6;
-		private System.Windows.Forms.CheckBox ForceRestCheckBox;
+		private System.Windows.Forms.CheckBox forceRelaxCheckBox;
 	}
 }

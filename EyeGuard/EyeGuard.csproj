@@ -95,6 +95,7 @@
     </Compile>
     <Compile Include="Settings.cs" />
     <Compile Include="SettingsHelper.cs" />
+    <Compile Include="TimeHelper.cs" />
     <EmbeddedResource Include="AboutForm.resx">
       <DependentUpon>AboutForm.cs</DependentUpon>
     </EmbeddedResource>

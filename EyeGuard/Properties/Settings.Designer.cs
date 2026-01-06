@@ -12,7 +12,7 @@ namespace EyeGuard.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "16.8.1.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.14.0.0")]
     internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
         
         private static Settings defaultInstance = ((Settings)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Settings())));
@@ -26,48 +26,48 @@ namespace EyeGuard.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("60")]
-        public int workingTime {
+        public int workingMinutes {
             get {
-                return ((int)(this["workingTime"]));
+                return ((int)(this["workingMinutes"]));
             }
             set {
-                this["workingTime"] = value;
+                this["workingMinutes"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("2")]
-        public int relaxTime {
+        public int relaxMinutes {
             get {
-                return ((int)(this["relaxTime"]));
+                return ((int)(this["relaxMinutes"]));
             }
             set {
-                this["relaxTime"] = value;
+                this["relaxMinutes"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("8")]
-        public int dailyLimitTime {
+        public int dailyLimitHours {
             get {
-                return ((int)(this["dailyLimitTime"]));
+                return ((int)(this["dailyLimitHours"]));
             }
             set {
-                this["dailyLimitTime"] = value;
+                this["dailyLimitHours"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("1")]
-        public int delayRelaxTime {
+        public int delayRelaxMinutes {
             get {
-                return ((int)(this["delayRelaxTime"]));
+                return ((int)(this["delayRelaxMinutes"]));
             }
             set {
-                this["delayRelaxTime"] = value;
+                this["delayRelaxMinutes"] = value;
             }
         }
         

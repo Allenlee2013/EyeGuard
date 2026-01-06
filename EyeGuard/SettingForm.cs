@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System;
 using System.Windows.Forms;
 
 namespace EyeGuard
@@ -13,6 +6,8 @@ namespace EyeGuard
 	public partial class SettingForm : Form
 	{
 		private const string registerSubKey = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run";
+        private const string MsgInvalidInput = "请输入有效的时间数值。";
+        private const string MsgErrorTitle = "设置错误";
 
 		public SettingForm()
 		{
@@ -21,29 +16,34 @@ namespace EyeGuard
 
 		private void SettingForm_Load(object sender, EventArgs e)
 		{
-			workingTimeComboBox.Text = Properties.Settings.Default.workingTime.ToString();
-			relaxTimeComboBox.Text = Properties.Settings.Default.relaxTime.ToString();
-			dailyLimitTimeComboBox.Text = Properties.Settings.Default.dailyLimitTime.ToString();
-			delayRelaxTimeComboBox.Text = Properties.Settings.Default.delayRelaxTime.ToString();
+			workingMinutesComboBox.Text = SettingsHelper.WorkingMinutes.ToString();
+			relaxMinutesComboBox.Text = SettingsHelper.RelaxMinutes.ToString();
+			dailyLimitHoursComboBox.Text = SettingsHelper.DailyLimitHours.ToString();
+			delayRelaxMinutesComboBox.Text = SettingsHelper.DelayRelaxMinutes.ToString();
 			
-			ForceRestCheckBox.Checked = Properties.Settings.Default.forceRestFlag;
+			forceRelaxCheckBox.Checked = SettingsHelper.ForceRelaxFlag;
 			StartupCheckBox.Checked = IsSetStartUp();
 		}
 
 		private void SaveButton_Click(object sender, EventArgs e)
 		{
-			var workingTime = Convert.ToInt32(workingTimeComboBox.Text);
-			var relaxTime = Convert.ToInt32(relaxTimeComboBox.Text);
-			var dailyLimitTime = Convert.ToInt32(dailyLimitTimeComboBox.Text);
-			var delayRelaxTime = Convert.ToInt32(delayRelaxTimeComboBox.Text);
-			var forceRestFlag = Convert.ToBoolean(ForceRestCheckBox.Checked);
+            if (!int.TryParse(workingMinutesComboBox.Text, out int workingMinutes) || workingMinutes <= 0 ||
+                !int.TryParse(relaxMinutesComboBox.Text, out int relaxMinutes) || relaxMinutes <= 0 ||
+                !int.TryParse(dailyLimitHoursComboBox.Text, out int dailyLimitHours) || dailyLimitHours <= 0 ||
+                !int.TryParse(delayRelaxMinutesComboBox.Text, out int delayRelaxMinutes) || delayRelaxMinutes <= 0)
+            {
+                MessageBox.Show(MsgInvalidInput, MsgErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
-			Properties.Settings.Default.workingTime = workingTime;
-			Properties.Settings.Default.relaxTime = relaxTime;
-			Properties.Settings.Default.dailyLimitTime = dailyLimitTime;
-			Properties.Settings.Default.delayRelaxTime = delayRelaxTime;
-			Properties.Settings.Default.forceRestFlag = forceRestFlag;
-			Properties.Settings.Default.Save();
+            var forceRestFlag = Convert.ToBoolean(forceRelaxCheckBox.Checked);
+
+			SettingsHelper.WorkingMinutes = workingMinutes;
+			SettingsHelper.RelaxMinutes = relaxMinutes;
+			SettingsHelper.DailyLimitHours = dailyLimitHours;
+			SettingsHelper.DelayRelaxMinutes = delayRelaxMinutes;
+			SettingsHelper.ForceRelaxFlag = forceRestFlag;
+			SettingsHelper.Save();
 
 			this.Close();
 		}
@@ -59,53 +59,42 @@ namespace EyeGuard
 			SetStartUp(isChecked);
 		}
 
-		private Microsoft.Win32.RegistryKey GetRKey()
-		{
-			return Microsoft.Win32.Registry.CurrentUser.OpenSubKey(registerSubKey, true);
-		}
-
-		private void GetRKeyAndPath(ref string keyName, ref string path)
+		private void GetRKeyAndPath(out string keyName, out string path)
 		{
 			path = Application.ExecutablePath;
-			keyName = path.Substring(path.LastIndexOf("\\") + 1);
-			keyName = keyName.Substring(0, keyName.LastIndexOf("."));
+			keyName = System.IO.Path.GetFileNameWithoutExtension(path);
 		}
 
 		private bool IsSetStartUp()
 		{
-			var keyName = "";
-			var path = "";
-			var Rkey = GetRKey();
-			GetRKeyAndPath(ref keyName, ref path);
-			var value = Rkey.GetValue(keyName, "");
-			return (value.ToString() != "");
+            GetRKeyAndPath(out string keyName, out string path);
+
+            using (var rKey = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(registerSubKey, false))
+			{
+				if (rKey == null) return false;
+				var value = rKey.GetValue(keyName);
+				return value != null;
+			}
 		}
 
 		private void SetStartUp(bool flag)
 		{
-			var keyName = "";
-			var path = "";
-			var Rkey = GetRKey();
-			GetRKeyAndPath(ref keyName, ref path);
+            GetRKeyAndPath(out string keyName, out string path);
 
-			if (flag)
+            using (var rKey = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(registerSubKey))
 			{
-				if (Rkey == null)
+				if (flag)
 				{
-					Rkey = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(registerSubKey);
+					rKey.SetValue(keyName, path);
 				}
-				Rkey.SetValue(keyName, path);
-			}
-			else
-			{
-				if (Rkey != null)
+				else
 				{
-					Rkey.DeleteValue(keyName, false);
+					rKey.DeleteValue(keyName, false);
 				}
 			}
 		}
 
-		private void ForceRestCheckBox_CheckedChanged(object sender, EventArgs e)
+		private void ForceRelaxCheckBox_CheckedChanged(object sender, EventArgs e)
 		{
 			// nothing to do
 		}
