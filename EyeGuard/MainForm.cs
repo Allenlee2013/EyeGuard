@@ -10,6 +10,7 @@ namespace EyeGuard
 		private Timer notifyTimer;
 		private Timer forceRelaxTimer;
 		private Timer statsTimer;
+		private Timer reminderCheckTimer;
 		private TimeSpan todayWorkTime;
 		private TimeSpan todayRelaxTime;
 		private DateTime lastStatsDate;
@@ -56,6 +57,11 @@ namespace EyeGuard
 			statsTimer.Tick += new EventHandler(StatsTimer_Tick);
 			statsTimer.Start();
 			lastStatsDate = DateTime.Now.Date;
+
+			reminderCheckTimer = new Timer();
+			reminderCheckTimer.Interval = 5000;
+			reminderCheckTimer.Tick += new EventHandler(ReminderCheckTimer_Tick);
+			reminderCheckTimer.Start();
 		}
 
 		private void SetDisableBtnText()
@@ -296,6 +302,39 @@ namespace EyeGuard
 			notifyTimer.Dispose();
 			forceRelaxTimer.Dispose();
 			statsTimer.Dispose();
+			reminderCheckTimer.Dispose();
+		}
+
+		private void ReminderCheckTimer_Tick(object sender, EventArgs e)
+		{
+			var dueReminders = ReminderHelper.GetDueReminders();
+			if (dueReminders.Count > 0)
+			{
+				foreach (var reminder in dueReminders)
+				{
+					ShowReminderNotification(reminder);
+					ReminderHelper.MarkReminderAsTriggered(reminder);
+				}
+			}
+		}
+
+		private void ShowReminderNotification(ReminderItem reminder)
+		{
+			this.EyeGuardIcon.ShowBalloonTip(
+				5000,
+				"临时提醒",
+				reminder.Message,
+				System.Windows.Forms.ToolTipIcon.Info
+			);
+		}
+
+		private void ReminderButton_Click(object sender, EventArgs e)
+		{
+			using (var reminderForm = new ReminderForm() { StartPosition = FormStartPosition.CenterParent })
+			{
+				reminderForm.ShowDialog(this);
+				reminderForm.Close();
+			}
 		}
 	}
 }

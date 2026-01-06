@@ -1,4 +1,4 @@
-﻿﻿namespace EyeGuard
+﻿namespace EyeGuard
 {
     partial class MainForm
     {
@@ -34,6 +34,7 @@
 			this.RelaxButton = new System.Windows.Forms.Button();
 			this.DisableButton = new System.Windows.Forms.Button();
 			this.AboutButton = new System.Windows.Forms.Button();
+			this.ReminderButton = new System.Windows.Forms.Button();
 			this.EyeGuardIcon = new System.Windows.Forms.NotifyIcon(this.components);
 			this.lblWorkTime = new System.Windows.Forms.Label();
 			this.lblRelaxTime = new System.Windows.Forms.Label();
@@ -94,13 +95,27 @@
 			this.AboutButton.FlatAppearance.BorderSize = 0;
 			this.AboutButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.AboutButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.AboutButton.Location = new System.Drawing.Point(676, 99);
+			this.AboutButton.Location = new System.Drawing.Point(676, 128);
 			this.AboutButton.Name = "AboutButton";
 			this.AboutButton.Size = new System.Drawing.Size(37, 23);
 			this.AboutButton.TabIndex = 3;
 			this.AboutButton.Text = "关于";
 			this.AboutButton.UseVisualStyleBackColor = false;
 			this.AboutButton.Click += new System.EventHandler(this.AboutButton_Click);
+			// 
+			// ReminderButton
+			// 
+			this.ReminderButton.BackColor = System.Drawing.Color.Transparent;
+			this.ReminderButton.FlatAppearance.BorderSize = 0;
+			this.ReminderButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.ReminderButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.ReminderButton.Location = new System.Drawing.Point(676, 99);
+			this.ReminderButton.Name = "ReminderButton";
+			this.ReminderButton.Size = new System.Drawing.Size(37, 23);
+			this.ReminderButton.TabIndex = 6;
+			this.ReminderButton.Text = "提醒";
+			this.ReminderButton.UseVisualStyleBackColor = false;
+			this.ReminderButton.Click += new System.EventHandler(this.ReminderButton_Click);
 			// 
 			// EyeGuardIcon
 			// 
@@ -185,6 +200,7 @@
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackgroundImage = global::EyeGuard.Properties.Resources.go_ahead;
 			this.ClientSize = new System.Drawing.Size(725, 900);
+			this.Controls.Add(this.ReminderButton);
 			this.Controls.Add(this.AboutButton);
 			this.Controls.Add(this.lblRelaxTime);
 			this.Controls.Add(this.lblWorkTime);
@@ -215,6 +231,7 @@
         private System.Windows.Forms.Button RelaxButton;
         private System.Windows.Forms.Button DisableButton;
         private System.Windows.Forms.Button AboutButton;
+        private System.Windows.Forms.Button ReminderButton;
 		private System.Windows.Forms.NotifyIcon EyeGuardIcon;
 		private System.Windows.Forms.ContextMenuStrip IconContextMenuStrip;
 		private System.Windows.Forms.ToolStripMenuItem MenuItem_Hide;
