@@ -12,11 +12,16 @@ namespace EyeGuard
 		private Timer relaxTimer;
 		private static IntPtr _hookID = IntPtr.Zero;
 		private static NativeMethods.LowLevelKeyboardProc _proc = HookCallback;
-        private const int TimerIntervalMilliseconds = 1000;
-        private const double TipsLabelVerticalRatio = 1.0 / 3.0;
-        private const double GoldenRatio = 0.618;
-        private const int ProgressBarHeight = 1;
+		private const int TimerIntervalMilliseconds = 1000;
+		private const double TipsLabelVerticalRatio = 1.0 / 3.0;
+		private const double GoldenRatio = 0.618;
+		private const int ProgressBarHeight = 1;
 
+		private static int _openFormCount = 0;
+		public static bool IsResting
+		{
+			get { return _openFormCount > 0; }
+		}
 
 		public NotifyForm(Screen screen)
 		{
@@ -25,6 +30,7 @@ namespace EyeGuard
 			InitForm(screen);
 			InitTipsLabel(screen);
 			InitRelaxProgressBar(screen);
+			_openFormCount++;
 		}
 
 		private void InitForm(Screen screen)
@@ -61,7 +67,7 @@ namespace EyeGuard
 				_hookID = SetHook(_proc);
 			}
 
-            relaxTimer = new Timer();
+			relaxTimer = new Timer();
 			relaxTimer.Tick += new EventHandler(TimerEventProcessor);
 			relaxTimer.Interval = TimerIntervalMilliseconds;
 			relaxTimer.Start();
@@ -80,6 +86,7 @@ namespace EyeGuard
 		protected override void OnFormClosed(FormClosedEventArgs e)
 		{
 			base.OnFormClosed(e);
+			_openFormCount--;
 
 			relaxTimer.Dispose();
 			

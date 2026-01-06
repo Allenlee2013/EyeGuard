@@ -9,15 +9,19 @@ namespace EyeGuard
 		private bool disableFlag;
 		private Timer notifyTimer;
 		private Timer forceRelaxTimer;
-        private const string TextPause = "暂停";
-        private const string TextResume = "恢复";
-        private const string MsgRelaxTitle = "休息";
-        private const string MsgRelaxQuestion = "立即休息？";
-        private const string MsgToggleTitle = "切换";
-        private const string MsgToggleQuestionFormat = "确定要{0}？";
-        private const string MsgRestPromptTitle = "休息提示";
-        private const string MsgRestPromptContentFormat = "{0}秒后自动休息？\r\n（是）我知道了；（否）延后{1}秒";
-        private const int ForceRelaxSeconds = 20;
+		private Timer statsTimer;
+		private TimeSpan todayWorkTime;
+		private TimeSpan todayRelaxTime;
+		private DateTime lastStatsDate;
+		private const string TextPause = "暂停";
+		private const string TextResume = "恢复";
+		private const string MsgRelaxTitle = "休息";
+		private const string MsgRelaxQuestion = "立即休息？";
+		private const string MsgToggleTitle = "切换";
+		private const string MsgToggleQuestionFormat = "确定要{0}？";
+		private const string MsgRestPromptTitle = "休息提示";
+		private const string MsgRestPromptContentFormat = "{0}秒后自动休息？\r\n（是）我知道了；（否）延后{1}秒";
+		private const int ForceRelaxSeconds = 20;
 
 		private static readonly string[] disableBtnTexts = {TextPause, TextResume};
 
@@ -42,11 +46,17 @@ namespace EyeGuard
 			notifyTimer.Tick += new EventHandler(TimerEventProcessor);
 			EnableNotifyTimer(SettingsHelper.WorkingMilliseconds);
 
-            forceRelaxTimer = new Timer();
-            forceRelaxTimer.Tick += new EventHandler(ForceRelaxEventProcessor);
-            forceRelaxTimer.Interval = TimeHelper.SecondsToMilliseconds(ForceRelaxSeconds);
-            forceRelaxTimer.Enabled = false;
-        }
+			forceRelaxTimer = new Timer();
+			forceRelaxTimer.Tick += new EventHandler(ForceRelaxEventProcessor);
+			forceRelaxTimer.Interval = TimeHelper.SecondsToMilliseconds(ForceRelaxSeconds);
+			forceRelaxTimer.Enabled = false;
+
+			statsTimer = new Timer();
+			statsTimer.Interval = 1000;
+			statsTimer.Tick += new EventHandler(StatsTimer_Tick);
+			statsTimer.Start();
+			lastStatsDate = DateTime.Now.Date;
+		}
 
 		private void SetDisableBtnText()
 		{
@@ -110,7 +120,7 @@ namespace EyeGuard
 		private void DisableNotifyTimer()
 		{
 			notifyTimer.Stop();
-            forceRelaxTimer.Stop();
+			forceRelaxTimer.Stop();
 		}
 
 		private void ToggleDisableBtn()
@@ -157,8 +167,8 @@ namespace EyeGuard
 				{
 					forceRelaxTimer.Start();
 
-                    var title = MsgRestPromptTitle;
-                    var content = string.Format(MsgRestPromptContentFormat, ForceRelaxSeconds, SettingsHelper.DelayRelaxSeconds);
+					var title = MsgRestPromptTitle;
+					var content = string.Format(MsgRestPromptContentFormat, ForceRelaxSeconds, SettingsHelper.DelayRelaxSeconds);
 					if (MessageBox.Show(dummyForm, content, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
 					{
 						if (forceRelaxTimer.Enabled)
@@ -172,19 +182,44 @@ namespace EyeGuard
 		}
 
 		private void ForceRelaxEventProcessor(object sender, EventArgs e)
-        {
-            forceRelaxTimer.Stop();
+		{
+			forceRelaxTimer.Stop();
 
-            IntPtr ptr = NativeMethods.FindWindow(null, MsgRestPromptTitle);
-            if (ptr != IntPtr.Zero)
-            {
-                IntPtr result;
-                NativeMethods.EndDialog(ptr, out result);
-            }
-            RelaxRightNow();
-        }
+			IntPtr ptr = NativeMethods.FindWindow(null, MsgRestPromptTitle);
+			if (ptr != IntPtr.Zero)
+			{
+				IntPtr result;
+				NativeMethods.EndDialog(ptr, out result);
+			}
+			RelaxRightNow();
+		}
 
-        private void RelaxRightNow()
+		private void StatsTimer_Tick(object sender, EventArgs e)
+		{
+			var now = DateTime.Now;
+			if (now.Date != lastStatsDate)
+			{
+				todayWorkTime = TimeSpan.Zero;
+				todayRelaxTime = TimeSpan.Zero;
+				lastStatsDate = now.Date;
+			}
+
+			if (!disableFlag)
+			{
+				if (NotifyForm.IsResting)
+				{
+					todayRelaxTime = todayRelaxTime.Add(TimeSpan.FromSeconds(1));
+				}
+				else
+				{
+					todayWorkTime = todayWorkTime.Add(TimeSpan.FromSeconds(1));
+				}
+			}
+			lblWorkTime.Text = $"今日工作：{todayWorkTime.Hours}小时{todayWorkTime.Minutes}分{todayWorkTime.Seconds}秒";
+			lblRelaxTime.Text = $"今日休息：{todayRelaxTime.Hours}小时{todayRelaxTime.Minutes}分{todayRelaxTime.Seconds}秒";
+		}
+
+		private void RelaxRightNow()
 		{
 			DisableNotifyTimer();
 			ShowNotifyForm();
@@ -255,11 +290,12 @@ namespace EyeGuard
 			}
 		}
 
-        protected override void OnFormClosed(FormClosedEventArgs e)
-        {
-            base.OnFormClosed(e);
-            notifyTimer.Dispose();
-            forceRelaxTimer.Dispose();
-        }
-    }
+		protected override void OnFormClosed(FormClosedEventArgs e)
+		{
+			base.OnFormClosed(e);
+			notifyTimer.Dispose();
+			forceRelaxTimer.Dispose();
+			statsTimer.Dispose();
+		}
+	}
 }

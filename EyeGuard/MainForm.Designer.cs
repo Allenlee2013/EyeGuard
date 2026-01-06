@@ -1,4 +1,4 @@
-﻿namespace EyeGuard
+﻿﻿namespace EyeGuard
 {
     partial class MainForm
     {
@@ -35,6 +35,8 @@
 			this.DisableButton = new System.Windows.Forms.Button();
 			this.AboutButton = new System.Windows.Forms.Button();
 			this.EyeGuardIcon = new System.Windows.Forms.NotifyIcon(this.components);
+			this.lblWorkTime = new System.Windows.Forms.Label();
+			this.lblRelaxTime = new System.Windows.Forms.Label();
 			this.IconContextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
 			this.MenuItem_Hide = new System.Windows.Forms.ToolStripMenuItem();
 			this.MenuItem_Show = new System.Windows.Forms.ToolStripMenuItem();
@@ -108,6 +110,28 @@
 			this.EyeGuardIcon.Visible = true;
 			this.EyeGuardIcon.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.EyeGuardIcon_MouseDoubleClick);
 			// 
+			// lblWorkTime
+			// 
+			this.lblWorkTime.AutoSize = true;
+			this.lblWorkTime.BackColor = System.Drawing.Color.Transparent;
+			this.lblWorkTime.Font = new System.Drawing.Font("幼圆", 10.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.lblWorkTime.ForeColor = System.Drawing.Color.DimGray;
+			this.lblWorkTime.Location = new System.Drawing.Point(12, 15);
+			this.lblWorkTime.Name = "lblWorkTime";
+			this.lblWorkTime.Size = new System.Drawing.Size(0, 14);
+			this.lblWorkTime.TabIndex = 4;
+			// 
+			// lblRelaxTime
+			// 
+			this.lblRelaxTime.AutoSize = true;
+			this.lblRelaxTime.BackColor = System.Drawing.Color.Transparent;
+			this.lblRelaxTime.Font = new System.Drawing.Font("幼圆", 10.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.lblRelaxTime.ForeColor = System.Drawing.Color.ForestGreen;
+			this.lblRelaxTime.Location = new System.Drawing.Point(12, 44);
+			this.lblRelaxTime.Name = "lblRelaxTime";
+			this.lblRelaxTime.Size = new System.Drawing.Size(0, 14);
+			this.lblRelaxTime.TabIndex = 5;
+			// 
 			// IconContextMenuStrip
 			// 
 			this.IconContextMenuStrip.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
@@ -162,6 +186,8 @@
 			this.BackgroundImage = global::EyeGuard.Properties.Resources.go_ahead;
 			this.ClientSize = new System.Drawing.Size(725, 900);
 			this.Controls.Add(this.AboutButton);
+			this.Controls.Add(this.lblRelaxTime);
+			this.Controls.Add(this.lblWorkTime);
 			this.Controls.Add(this.DisableButton);
 			this.Controls.Add(this.RelaxButton);
 			this.Controls.Add(this.SettingButton);
@@ -196,6 +222,7 @@
 		private System.Windows.Forms.ToolStripMenuItem MenuItem_Quit;
 		private System.Windows.Forms.ToolStripMenuItem MenuItem_Relax;
 		private System.Windows.Forms.ToolStripMenuItem MenuItem_Toggle;
+		private System.Windows.Forms.Label lblWorkTime;
+		private System.Windows.Forms.Label lblRelaxTime;
 	}
 }
-
