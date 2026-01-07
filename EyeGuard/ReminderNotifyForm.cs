@@ -19,7 +19,6 @@ namespace EyeGuard
 
         private void InitializeForm()
         {
-            this.Size = new Size(0, 0);
             this.StartPosition = FormStartPosition.Manual;
             this.Text = "提醒";
             this.TopMost = true;
@@ -39,23 +38,17 @@ namespace EyeGuard
         {
             base.OnLoad(e);
 
-            var primaryScreen = Screen.PrimaryScreen.WorkingArea;
-            int width = primaryScreen.Width / 2;
-            int height = primaryScreen.Height / 2;
-
-            this.Size = new Size(width, height);
-
             // 根据窗口数量计算位置，确保垂直错开
             int yOffset = _myIndex * 10;
-            int xOffset = (_myIndex % 3) * 20;
+            int xOffset = (_myIndex % 3) * 10;
 
-            int x = (primaryScreen.Width - width) / 2 + xOffset;
-            int y = (primaryScreen.Height - height) / 2 + yOffset;
+            int x = (Screen.PrimaryScreen.WorkingArea.Width - this.Width) / 2 + xOffset;
+            int y = (Screen.PrimaryScreen.WorkingArea.Height - this.Height) / 2 + yOffset;
 
             // 确保窗口不会超出屏幕范围
-            if (y + height > primaryScreen.Height)
+            if (y + this.Height > Screen.PrimaryScreen.WorkingArea.Height)
             {
-                y = primaryScreen.Height - height - 20;
+                y = Screen.PrimaryScreen.WorkingArea.Height - this.Height - 20;
             }
 
             this.Location = new Point(x, y);
@@ -64,7 +57,7 @@ namespace EyeGuard
         private void ReminderNotifyForm_Load(object sender, EventArgs e)
         {
             messageLabel.Text = _reminder.Message;
-            timeLabel.Text = $"提醒时间: {_reminder.RemindTime:yyyy-MM-dd HH:mm:ss}";
+            this.Text = $"提醒 - {_reminder.RemindTime:yyyy-MM-dd HH:mm:ss}";
         }
 
         private void completeButton_Click(object sender, EventArgs e)
@@ -76,8 +69,13 @@ namespace EyeGuard
 
         private void laterButton_Click(object sender, EventArgs e)
         {
-            // 重新启用提醒，设置为稍后10分钟
-            _reminder.RemindTime = DateTime.Now.AddMinutes(10);
+            // 重新启用提醒，设置为下拉框选择的分钟后提醒
+            int minutes = 10;
+            if (int.TryParse(laterMinutesComboBox.Text, out int parsedMinutes) && parsedMinutes > 0)
+            {
+                minutes = parsedMinutes;
+            }
+            _reminder.RemindTime = DateTime.Now.AddMinutes(minutes);
             _reminder.IsEnabled = true;
             ReminderHelper.UpdateReminder(_reminder);
             this.DialogResult = DialogResult.Cancel;
