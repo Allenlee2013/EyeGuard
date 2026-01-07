@@ -247,6 +247,7 @@ namespace EyeGuard
 			this.Visible = true;
 			this.ShowInTaskbar = true;
 			this.WindowState = FormWindowState.Normal;
+			this.CenterToScreen();
 		}
 
 		private void HideMainForm()
