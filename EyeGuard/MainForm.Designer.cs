@@ -41,6 +41,7 @@
 			this.IconContextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
 			this.MenuItem_Hide = new System.Windows.Forms.ToolStripMenuItem();
 			this.MenuItem_Show = new System.Windows.Forms.ToolStripMenuItem();
+			this.MenuItem_Reminder = new System.Windows.Forms.ToolStripMenuItem();
 			this.MenuItem_Relax = new System.Windows.Forms.ToolStripMenuItem();
 			this.MenuItem_Toggle = new System.Windows.Forms.ToolStripMenuItem();
 			this.MenuItem_Quit = new System.Windows.Forms.ToolStripMenuItem();
@@ -89,20 +90,6 @@
 			this.DisableButton.UseVisualStyleBackColor = false;
 			this.DisableButton.Click += new System.EventHandler(this.DisableButton_Click);
 			// 
-			// AboutButton
-			// 
-			this.AboutButton.BackColor = System.Drawing.Color.Transparent;
-			this.AboutButton.FlatAppearance.BorderSize = 0;
-			this.AboutButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.AboutButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.AboutButton.Location = new System.Drawing.Point(676, 128);
-			this.AboutButton.Name = "AboutButton";
-			this.AboutButton.Size = new System.Drawing.Size(37, 23);
-			this.AboutButton.TabIndex = 3;
-			this.AboutButton.Text = "关于";
-			this.AboutButton.UseVisualStyleBackColor = false;
-			this.AboutButton.Click += new System.EventHandler(this.AboutButton_Click);
-			// 
 			// ReminderButton
 			// 
 			this.ReminderButton.BackColor = System.Drawing.Color.Transparent;
@@ -116,6 +103,20 @@
 			this.ReminderButton.Text = "提醒";
 			this.ReminderButton.UseVisualStyleBackColor = false;
 			this.ReminderButton.Click += new System.EventHandler(this.ReminderButton_Click);
+			// 
+			// AboutButton
+			// 
+			this.AboutButton.BackColor = System.Drawing.Color.Transparent;
+			this.AboutButton.FlatAppearance.BorderSize = 0;
+			this.AboutButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.AboutButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.AboutButton.Location = new System.Drawing.Point(676, 128);
+			this.AboutButton.Name = "AboutButton";
+			this.AboutButton.Size = new System.Drawing.Size(37, 23);
+			this.AboutButton.TabIndex = 3;
+			this.AboutButton.Text = "关于";
+			this.AboutButton.UseVisualStyleBackColor = false;
+			this.AboutButton.Click += new System.EventHandler(this.AboutButton_Click);
 			// 
 			// EyeGuardIcon
 			// 
@@ -153,11 +154,12 @@
 			this.IconContextMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.MenuItem_Hide,
             this.MenuItem_Show,
+            this.MenuItem_Reminder,
             this.MenuItem_Relax,
             this.MenuItem_Toggle,
             this.MenuItem_Quit});
 			this.IconContextMenuStrip.Name = "IconContextMenuStrip";
-			this.IconContextMenuStrip.Size = new System.Drawing.Size(95, 114);
+			this.IconContextMenuStrip.Size = new System.Drawing.Size(95, 136);
 			// 
 			// MenuItem_Hide
 			// 
@@ -172,6 +174,13 @@
 			this.MenuItem_Show.Size = new System.Drawing.Size(94, 22);
 			this.MenuItem_Show.Text = "显示";
 			this.MenuItem_Show.Click += new System.EventHandler(this.MenuItem_Show_Click);
+			// 
+			// MenuItem_Reminder
+			// 
+			this.MenuItem_Reminder.Name = "MenuItem_Reminder";
+			this.MenuItem_Reminder.Size = new System.Drawing.Size(94, 22);
+			this.MenuItem_Reminder.Text = "提醒";
+			this.MenuItem_Reminder.Click += new System.EventHandler(this.MenuItem_Reminder_Click);
 			// 
 			// MenuItem_Relax
 			// 
@@ -236,6 +245,7 @@
 		private System.Windows.Forms.ContextMenuStrip IconContextMenuStrip;
 		private System.Windows.Forms.ToolStripMenuItem MenuItem_Hide;
 		private System.Windows.Forms.ToolStripMenuItem MenuItem_Show;
+		private System.Windows.Forms.ToolStripMenuItem MenuItem_Reminder;
 		private System.Windows.Forms.ToolStripMenuItem MenuItem_Quit;
 		private System.Windows.Forms.ToolStripMenuItem MenuItem_Relax;
 		private System.Windows.Forms.ToolStripMenuItem MenuItem_Toggle;

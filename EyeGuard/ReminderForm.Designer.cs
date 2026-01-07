@@ -15,7 +15,7 @@ namespace EyeGuard
 
         private void InitializeComponent()
         {
-            this.reminderListBox = new System.Windows.Forms.ListBox();
+            this.reminderListBox = new EyeGuard.ColoredListBox();
             this.addButton = new System.Windows.Forms.Button();
             this.editButton = new System.Windows.Forms.Button();
             this.deleteButton = new System.Windows.Forms.Button();
@@ -25,14 +25,13 @@ namespace EyeGuard
             //
             // reminderListBox
             //
-            this.reminderListBox.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.reminderListBox.FormattingEnabled = true;
-            this.reminderListBox.ItemHeight = 12;
             this.reminderListBox.Location = new System.Drawing.Point(12, 38);
             this.reminderListBox.Name = "reminderListBox";
             this.reminderListBox.Size = new System.Drawing.Size(366, 184);
             this.reminderListBox.TabIndex = 0;
             this.reminderListBox.SelectedIndexChanged += new System.EventHandler(this.reminderListBox_SelectedIndexChanged);
+            this.reminderListBox.DoubleClick += new System.EventHandler(this.reminderListBox_DoubleClick);
             //
             // addButton
             //
@@ -86,9 +85,9 @@ namespace EyeGuard
             this.label1.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.label1.Location = new System.Drawing.Point(12, 12);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(65, 12);
+            this.label1.Size = new System.Drawing.Size(41, 12);
             this.label1.TabIndex = 5;
-            this.label1.Text = "临时提醒列表";
+            this.label1.Text = "提醒列表";
             //
             // ReminderForm
             //
@@ -108,14 +107,14 @@ namespace EyeGuard
             this.Name = "ReminderForm";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "临时提醒管理";
+            this.Text = "提醒管理";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.ReminderForm_FormClosing);
             this.Load += new System.EventHandler(this.ReminderForm_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
         }
 
-        private System.Windows.Forms.ListBox reminderListBox;
+        private EyeGuard.ColoredListBox reminderListBox;
         private System.Windows.Forms.Button addButton;
         private System.Windows.Forms.Button editButton;
         private System.Windows.Forms.Button deleteButton;

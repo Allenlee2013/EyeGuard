@@ -21,11 +21,14 @@ namespace EyeGuard
             RemindTime = reminder.RemindTime;
             messageTextBox.Text = reminder.Message;
             dateTimePicker.Value = reminder.RemindTime;
+            timePicker.Value = reminder.RemindTime;
         }
 
         private void InitializeDefaults()
         {
-            dateTimePicker.Value = DateTime.Now.AddMinutes(30);
+            var dt = DateTime.Now.AddMinutes(20);
+            dateTimePicker.Value = dt;
+            timePicker.Value = dt;
         }
 
         private void okButton_Click(object sender, EventArgs e)
@@ -37,14 +40,17 @@ namespace EyeGuard
                 return;
             }
 
-            if (dateTimePicker.Value < DateTime.Now)
+            // 合并日期和时间
+            var selectedTime = dateTimePicker.Value.Date + timePicker.Value.TimeOfDay;
+
+            if (selectedTime < DateTime.Now)
             {
                 MessageBox.Show("提醒时间不能早于当前时间", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             Message = messageTextBox.Text.Trim();
-            RemindTime = dateTimePicker.Value;
+            RemindTime = selectedTime;
             this.DialogResult = DialogResult.OK;
             this.Close();
         }

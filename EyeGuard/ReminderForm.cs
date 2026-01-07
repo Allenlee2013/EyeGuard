@@ -91,6 +91,11 @@ namespace EyeGuard
             UpdateUI();
         }
 
+        private void reminderListBox_DoubleClick(object sender, EventArgs e)
+        {
+            editButton_Click(sender, e);
+        }
+
         private void closeButton_Click(object sender, EventArgs e)
         {
             this.Close();

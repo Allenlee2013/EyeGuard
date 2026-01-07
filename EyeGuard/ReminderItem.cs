@@ -22,7 +22,7 @@ namespace EyeGuard
 
         public override string ToString()
         {
-            return $"{RemindTime:yyyy-MM-dd HH:mm} - {Message}";
+            return $"{RemindTime:yyyy-MM-dd HH:mm:ss} - {Message}";
         }
     }
 }

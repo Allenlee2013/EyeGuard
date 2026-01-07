@@ -277,6 +277,11 @@ namespace EyeGuard
 			this.Close();
 		}
 
+		private void MenuItem_Reminder_Click(object sender, EventArgs e)
+		{
+			ReminderButton_Click(sender, e);
+		}
+
 		private void MenuItem_Relax_Click(object sender, EventArgs e)
 		{
 			RelaxButton_Click(sender, e);
@@ -310,27 +315,32 @@ namespace EyeGuard
 			var dueReminders = ReminderHelper.GetDueReminders();
 			if (dueReminders.Count > 0)
 			{
+				// 立即标记所有到期提醒为已显示，避免重复弹出
+				ReminderHelper.MarkRemindersAsShown(dueReminders);
+
 				foreach (var reminder in dueReminders)
 				{
 					ShowReminderNotification(reminder);
-					ReminderHelper.MarkReminderAsTriggered(reminder);
 				}
 			}
 		}
 
 		private void ShowReminderNotification(ReminderItem reminder)
 		{
-			this.EyeGuardIcon.ShowBalloonTip(
-				5000,
-				"临时提醒",
-				reminder.Message,
-				System.Windows.Forms.ToolTipIcon.Info
-			);
+			this.BeginInvoke(new Action(() =>
+			{
+				var notifyForm = new ReminderNotifyForm(reminder) { StartPosition = FormStartPosition.CenterScreen };
+				notifyForm.Show(this);
+				notifyForm.FormClosed += (s, args) =>
+				{
+					notifyForm.Dispose();
+				};
+			}));
 		}
 
 		private void ReminderButton_Click(object sender, EventArgs e)
 		{
-			using (var reminderForm = new ReminderForm() { StartPosition = FormStartPosition.CenterParent })
+			using (var reminderForm = new ReminderForm() { StartPosition = FormStartPosition.CenterScreen })
 			{
 				reminderForm.ShowDialog(this);
 				reminderForm.Close();

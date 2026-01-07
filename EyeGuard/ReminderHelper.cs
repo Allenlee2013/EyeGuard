@@ -99,6 +99,15 @@ namespace EyeGuard
             SaveReminders();
         }
 
+        public static void MarkRemindersAsShown(List<ReminderItem> reminders)
+        {
+            foreach (var reminder in reminders)
+            {
+                reminder.IsEnabled = false;
+            }
+            SaveReminders();
+        }
+
         public static void ClearExpiredReminders()
         {
             var expired = Reminders.Where(r => !r.IsEnabled && r.RemindTime < DateTime.Now.AddDays(-1)).ToList();
