@@ -30,11 +30,11 @@
         {
 			this.components = new System.ComponentModel.Container();
 			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
-			this.SettingButton = new System.Windows.Forms.Button();
+			this.ReminderButton = new System.Windows.Forms.Button();
 			this.RelaxButton = new System.Windows.Forms.Button();
 			this.DisableButton = new System.Windows.Forms.Button();
+			this.SettingButton = new System.Windows.Forms.Button();
 			this.AboutButton = new System.Windows.Forms.Button();
-			this.ReminderButton = new System.Windows.Forms.Button();
 			this.EyeGuardIcon = new System.Windows.Forms.NotifyIcon(this.components);
 			this.lblWorkTime = new System.Windows.Forms.Label();
 			this.lblRelaxTime = new System.Windows.Forms.Label();
@@ -48,19 +48,19 @@
 			this.IconContextMenuStrip.SuspendLayout();
 			this.SuspendLayout();
 			// 
-			// SettingButton
+			// ReminderButton
 			// 
-			this.SettingButton.BackColor = System.Drawing.Color.Transparent;
-			this.SettingButton.FlatAppearance.BorderSize = 0;
-			this.SettingButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.SettingButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.SettingButton.Location = new System.Drawing.Point(676, 12);
-			this.SettingButton.Name = "SettingButton";
-			this.SettingButton.Size = new System.Drawing.Size(37, 23);
-			this.SettingButton.TabIndex = 0;
-			this.SettingButton.Text = "设置";
-			this.SettingButton.UseVisualStyleBackColor = false;
-			this.SettingButton.Click += new System.EventHandler(this.SettingButton_Click);
+			this.ReminderButton.BackColor = System.Drawing.Color.Transparent;
+			this.ReminderButton.FlatAppearance.BorderSize = 0;
+			this.ReminderButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.ReminderButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.ReminderButton.Location = new System.Drawing.Point(676, 12);
+			this.ReminderButton.Name = "ReminderButton";
+			this.ReminderButton.Size = new System.Drawing.Size(37, 23);
+			this.ReminderButton.TabIndex = 0;
+			this.ReminderButton.Text = "提醒";
+			this.ReminderButton.UseVisualStyleBackColor = false;
+			this.ReminderButton.Click += new System.EventHandler(this.ReminderButton_Click);
 			// 
 			// RelaxButton
 			// 
@@ -90,19 +90,19 @@
 			this.DisableButton.UseVisualStyleBackColor = false;
 			this.DisableButton.Click += new System.EventHandler(this.DisableButton_Click);
 			// 
-			// ReminderButton
+			// SettingButton
 			// 
-			this.ReminderButton.BackColor = System.Drawing.Color.Transparent;
-			this.ReminderButton.FlatAppearance.BorderSize = 0;
-			this.ReminderButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.ReminderButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.ReminderButton.Location = new System.Drawing.Point(676, 99);
-			this.ReminderButton.Name = "ReminderButton";
-			this.ReminderButton.Size = new System.Drawing.Size(37, 23);
-			this.ReminderButton.TabIndex = 6;
-			this.ReminderButton.Text = "提醒";
-			this.ReminderButton.UseVisualStyleBackColor = false;
-			this.ReminderButton.Click += new System.EventHandler(this.ReminderButton_Click);
+			this.SettingButton.BackColor = System.Drawing.Color.Transparent;
+			this.SettingButton.FlatAppearance.BorderSize = 0;
+			this.SettingButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.SettingButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.SettingButton.Location = new System.Drawing.Point(676, 99);
+			this.SettingButton.Name = "SettingButton";
+			this.SettingButton.Size = new System.Drawing.Size(37, 23);
+			this.SettingButton.TabIndex = 3;
+			this.SettingButton.Text = "设置";
+			this.SettingButton.UseVisualStyleBackColor = false;
+			this.SettingButton.Click += new System.EventHandler(this.SettingButton_Click);
 			// 
 			// AboutButton
 			// 
@@ -113,7 +113,7 @@
 			this.AboutButton.Location = new System.Drawing.Point(676, 128);
 			this.AboutButton.Name = "AboutButton";
 			this.AboutButton.Size = new System.Drawing.Size(37, 23);
-			this.AboutButton.TabIndex = 3;
+			this.AboutButton.TabIndex = 4;
 			this.AboutButton.Text = "关于";
 			this.AboutButton.UseVisualStyleBackColor = false;
 			this.AboutButton.Click += new System.EventHandler(this.AboutButton_Click);
@@ -209,13 +209,13 @@
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackgroundImage = global::EyeGuard.Properties.Resources.go_ahead;
 			this.ClientSize = new System.Drawing.Size(725, 900);
-			this.Controls.Add(this.ReminderButton);
 			this.Controls.Add(this.AboutButton);
-			this.Controls.Add(this.lblRelaxTime);
-			this.Controls.Add(this.lblWorkTime);
+			this.Controls.Add(this.SettingButton);
 			this.Controls.Add(this.DisableButton);
 			this.Controls.Add(this.RelaxButton);
-			this.Controls.Add(this.SettingButton);
+			this.Controls.Add(this.ReminderButton);
+			this.Controls.Add(this.lblRelaxTime);
+			this.Controls.Add(this.lblWorkTime);
 			this.Cursor = System.Windows.Forms.Cursors.Default;
 			this.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
 			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
