@@ -1,4 +1,4 @@
-﻿namespace EyeGuard
+﻿﻿namespace EyeGuard
 {
 	partial class AboutForm
 	{
@@ -32,6 +32,7 @@
 			this.brief_label = new System.Windows.Forms.Label();
 			this.version_label = new System.Windows.Forms.Label();
 			this.author_label = new System.Windows.Forms.Label();
+			this.note_label = new System.Windows.Forms.Label();
 			this.SuspendLayout();
 			// 
 			// brief_label
@@ -64,11 +65,22 @@
 			this.author_label.TabIndex = 2;
 			this.author_label.Text = "作者：";
 			// 
+			// note_label
+			// 
+			this.note_label.AutoSize = true;
+			this.note_label.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.note_label.Location = new System.Drawing.Point(14, 77);
+			this.note_label.Name = "note_label";
+			this.note_label.Size = new System.Drawing.Size(41, 12);
+			this.note_label.TabIndex = 3;
+			this.note_label.Text = "备注：";
+			// 
 			// AboutForm
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.ClientSize = new System.Drawing.Size(293, 81);
+			this.ClientSize = new System.Drawing.Size(293, 105);
+			this.Controls.Add(this.note_label);
 			this.Controls.Add(this.author_label);
 			this.Controls.Add(this.version_label);
 			this.Controls.Add(this.brief_label);
@@ -91,5 +103,6 @@
 		private System.Windows.Forms.Label brief_label;
 		private System.Windows.Forms.Label version_label;
 		private System.Windows.Forms.Label author_label;
+		private System.Windows.Forms.Label note_label;
 	}
 }
