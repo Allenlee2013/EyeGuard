@@ -244,10 +244,11 @@ namespace EyeGuard
 
 		private void ShowMainForm()
 		{
-			this.Visible = true;
 			this.ShowInTaskbar = true;
 			this.WindowState = FormWindowState.Normal;
 			this.CenterToScreen();
+			this.Visible = true;
+			this.Activate();
 		}
 
 		private void HideMainForm()
