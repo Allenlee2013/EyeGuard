@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
 			this.components = new System.ComponentModel.Container();
-			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
 			this.ReminderButton = new System.Windows.Forms.Button();
 			this.RelaxButton = new System.Windows.Forms.Button();
 			this.DisableButton = new System.Windows.Forms.Button();
@@ -121,7 +120,7 @@
 			// EyeGuardIcon
 			// 
 			this.EyeGuardIcon.ContextMenuStrip = this.IconContextMenuStrip;
-			this.EyeGuardIcon.Icon = ((System.Drawing.Icon)(resources.GetObject("EyeGuardIcon.Icon")));
+			this.EyeGuardIcon.Icon = global::EyeGuard.Properties.Resources.EyeGuard_normal;
 			this.EyeGuardIcon.Text = "EyeGuard";
 			this.EyeGuardIcon.Visible = true;
 			this.EyeGuardIcon.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.EyeGuardIcon_MouseDoubleClick);
@@ -219,7 +218,7 @@
 			this.Cursor = System.Windows.Forms.Cursors.Default;
 			this.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
 			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-			this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+			this.Icon = global::EyeGuard.Properties.Resources.EyeGuard_normal;
 			this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			this.MaximizeBox = false;
 			this.MinimizeBox = false;

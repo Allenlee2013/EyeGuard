@@ -77,8 +77,8 @@ namespace EyeGuard
             if (reminderListBox.SelectedItem == null)
                 return;
 
-            if (MessageBox.Show("确定要删除此提醒吗？", "确认删除",
-                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (CustomMessageBox.Show(this, "确定要删除此提醒吗？", "确认删除",
+                MessageBoxButtons.YesNo, CustomMessageBox.CustomMessageBoxIcon.Question) == DialogResult.Yes)
             {
                 var selectedReminder = (ReminderItem)reminderListBox.SelectedItem;
                 ReminderHelper.RemoveReminder(selectedReminder);

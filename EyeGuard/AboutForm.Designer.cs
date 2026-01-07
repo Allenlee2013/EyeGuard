@@ -1,4 +1,4 @@
-﻿﻿namespace EyeGuard
+﻿namespace EyeGuard
 {
 	partial class AboutForm
 	{
@@ -28,7 +28,6 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
-			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AboutForm));
 			this.brief_label = new System.Windows.Forms.Label();
 			this.version_label = new System.Windows.Forms.Label();
 			this.author_label = new System.Windows.Forms.Label();
@@ -86,7 +85,7 @@
 			this.Controls.Add(this.brief_label);
 			this.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
 			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-			this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+			this.Icon = global::EyeGuard.Properties.Resources.EyeGuard_normal;
 			this.MaximizeBox = false;
 			this.MinimizeBox = false;
 			this.Name = "AboutForm";

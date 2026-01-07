@@ -28,7 +28,6 @@ namespace EyeGuard
 		/// </summary>
 		private void InitializeComponent()
 		{
-			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SettingForm));
 			this.timeSettingGroupBox = new System.Windows.Forms.GroupBox();
 			this.label6 = new System.Windows.Forms.Label();
 			this.delayRelaxMinutesComboBox = new System.Windows.Forms.ComboBox();
@@ -279,7 +278,7 @@ namespace EyeGuard
 			this.Controls.Add(this.timeSettingGroupBox);
 			this.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
 			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-			this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+			this.Icon = global::EyeGuard.Properties.Resources.EyeGuard_normal;
 			this.MaximizeBox = false;
 			this.MinimizeBox = false;
 			this.Name = "SettingForm";

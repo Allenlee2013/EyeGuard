@@ -36,7 +36,7 @@ namespace EyeGuard
         {
             if (string.IsNullOrWhiteSpace(messageTextBox.Text))
             {
-                MessageBox.Show("请输入提醒内容", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                CustomMessageBox.Show(this, "请输入提醒内容", "提示", MessageBoxButtons.OK, CustomMessageBox.CustomMessageBoxIcon.Warning);
                 messageTextBox.Focus();
                 return;
             }
@@ -46,7 +46,7 @@ namespace EyeGuard
 
             if (selectedTime < DateTime.Now)
             {
-                MessageBox.Show("提醒时间不能早于当前时间", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                CustomMessageBox.Show(this, "提醒时间不能早于当前时间", "提示", MessageBoxButtons.OK, CustomMessageBox.CustomMessageBoxIcon.Warning);
                 return;
             }
 

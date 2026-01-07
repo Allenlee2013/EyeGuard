@@ -6,6 +6,7 @@ namespace EyeGuard
 {
 	public partial class MainForm : Form
 	{
+		private static readonly CustomMessageBox.CustomMessageBoxIcon IconQuestion = CustomMessageBox.CustomMessageBoxIcon.Question;
 		private bool disableFlag;
 		private Timer notifyTimer;
 		private Timer forceRelaxTimer;
@@ -91,8 +92,8 @@ namespace EyeGuard
 
 		private void RelaxButton_Click(object sender, EventArgs e)
 		{
-			if (MessageBox.Show(MsgRelaxQuestion, MsgRelaxTitle,
-				MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+			if (CustomMessageBox.Show(this, MsgRelaxQuestion, MsgRelaxTitle,
+				MessageBoxButtons.YesNo, IconQuestion) == DialogResult.Yes)
 			{
 				RelaxRightNow();
 			}
@@ -110,8 +111,8 @@ namespace EyeGuard
 		private void DisableButton_Click(object sender, EventArgs e)
 		{
 			var disableBtnText = GetDisableBtnText();
-			if (MessageBox.Show(string.Format(MsgToggleQuestionFormat, disableBtnText), MsgToggleTitle,
-				MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+			if (CustomMessageBox.Show(this, string.Format(MsgToggleQuestionFormat, disableBtnText), MsgToggleTitle,
+				MessageBoxButtons.YesNo, IconQuestion) == DialogResult.Yes)
 			{
 				ToggleDisableBtn();
 			}
@@ -169,19 +170,16 @@ namespace EyeGuard
 			if (ForceRelaxFlag) {
 				RelaxRightNow();
 			} else {
-				using (var dummyForm = new Form() { TopMost = true })
-				{
-					forceRelaxTimer.Start();
+				forceRelaxTimer.Start();
 
-					var title = MsgRestPromptTitle;
-					var content = string.Format(MsgRestPromptContentFormat, ForceRelaxSeconds, SettingsHelper.DelayRelaxSeconds);
-					if (MessageBox.Show(dummyForm, content, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+				var title = MsgRestPromptTitle;
+				var content = string.Format(MsgRestPromptContentFormat, ForceRelaxSeconds, SettingsHelper.DelayRelaxSeconds);
+				if (CustomMessageBox.Show(this, content, title, MessageBoxButtons.YesNo, IconQuestion) == DialogResult.No)
+				{
+					if (forceRelaxTimer.Enabled)
 					{
-						if (forceRelaxTimer.Enabled)
-						{
-							EnableNotifyTimer(SettingsHelper.DelayRelaxMilliseconds);
-							forceRelaxTimer.Stop();
-						}
+						EnableNotifyTimer(SettingsHelper.DelayRelaxMilliseconds);
+						forceRelaxTimer.Stop();
 					}
 				}
 			}

@@ -32,7 +32,7 @@ namespace EyeGuard
                 !int.TryParse(dailyLimitHoursComboBox.Text, out int dailyLimitHours) || dailyLimitHours <= 0 ||
                 !int.TryParse(delayRelaxMinutesComboBox.Text, out int delayRelaxMinutes) || delayRelaxMinutes <= 0)
             {
-                MessageBox.Show(MsgInvalidInput, MsgErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                CustomMessageBox.Show(this, MsgInvalidInput, MsgErrorTitle, MessageBoxButtons.OK, CustomMessageBox.CustomMessageBoxIcon.Warning);
                 return;
             }
 

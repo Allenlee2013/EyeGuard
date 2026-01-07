@@ -123,6 +123,7 @@ namespace EyeGuard
             this.ClientSize = new System.Drawing.Size(400, 300);
             this.Controls.Add(this.mainLayoutPanel);
             this.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.Icon = global::EyeGuard.Properties.Resources.EyeGuard_normal;
             this.Name = "ReminderNotifyForm";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

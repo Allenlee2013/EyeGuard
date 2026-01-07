@@ -114,6 +114,7 @@ namespace EyeGuard
             this.Controls.Add(this.label1);
             this.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.Icon = global::EyeGuard.Properties.Resources.EyeGuard_normal;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "AddEditReminderDialog";
