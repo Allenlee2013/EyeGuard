@@ -22,6 +22,7 @@ namespace EyeGuard
             messageTextBox.Text = reminder.Message;
             dateTimePicker.Value = reminder.RemindTime;
             timePicker.Value = reminder.RemindTime;
+            this.Text = "编辑提醒";
         }
 
         private void InitializeDefaults()
