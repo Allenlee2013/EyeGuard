@@ -1,4 +1,4 @@
-﻿namespace EyeGuard
+﻿﻿namespace EyeGuard
 {
 	partial class NotifyForm
 	{
@@ -46,7 +46,7 @@
 			// 
 			this.TipsLabel.AutoSize = true;
 			this.TipsLabel.BackColor = System.Drawing.SystemColors.ControlDark;
-			this.TipsLabel.Font = new System.Drawing.Font("幼圆", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.TipsLabel.Font = new System.Drawing.Font("幼圆", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
 			this.TipsLabel.ForeColor = System.Drawing.SystemColors.HighlightText;
 			this.TipsLabel.Location = new System.Drawing.Point(270, 105);
 			this.TipsLabel.Name = "TipsLabel";
