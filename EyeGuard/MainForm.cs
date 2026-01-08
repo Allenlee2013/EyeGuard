@@ -21,8 +21,8 @@ namespace EyeGuard
 		private const string MsgRelaxQuestion = "立即休息？";
 		private const string MsgToggleTitle = "切换";
 		private const string MsgToggleQuestionFormat = "确定要{0}？";
-		private const string MsgRestPromptTitle = "休息提示";
-		private const string MsgRestPromptContentFormat = "{0}秒后自动休息？\r\n（是）我知道了；（否）延后{1}秒";
+		private const string MsgRelaxPromptTitle = "休息提示";
+		private const string MsgRelaxPromptContentFormat = "{0}秒后自动休息？\r\n（是）我知道了；（否）延后{1}秒";
 		private const int ForceRelaxSeconds = 20;
 
 		public MainForm()
@@ -165,8 +165,8 @@ namespace EyeGuard
 			} else {
 				relaxCountdownTimer.Start();
 
-				var title = MsgRestPromptTitle;
-				var content = string.Format(MsgRestPromptContentFormat, ForceRelaxSeconds, SettingsHelper.DelayRelaxSeconds);
+				var title = MsgRelaxPromptTitle;
+				var content = string.Format(MsgRelaxPromptContentFormat, ForceRelaxSeconds, SettingsHelper.DelayRelaxSeconds);
 				if (CustomMessageBox.Show(this, content, title, MessageBoxButtons.YesNo, IconQuestion) == DialogResult.No)
 				{
 					if (relaxCountdownTimer.Enabled)
@@ -182,13 +182,19 @@ namespace EyeGuard
 		{
 			relaxCountdownTimer.Stop();
 
-			IntPtr ptr = NativeMethods.FindWindow(null, MsgRestPromptTitle);
+			// 关闭休息提示弹窗
+			CloseRelaxPromptDialog();
+
+			RelaxRightNow();
+		}
+
+		private void CloseRelaxPromptDialog()
+		{
+			IntPtr ptr = NativeMethods.FindWindow(null, MsgRelaxPromptTitle);
 			if (ptr != IntPtr.Zero)
 			{
-				IntPtr result;
-				NativeMethods.EndDialog(ptr, out result);
+				NativeMethods.PostMessage(ptr, NativeMethods.WM_CLOSE, IntPtr.Zero, IntPtr.Zero);
 			}
-			RelaxRightNow();
 		}
 
 		private void StatsTimer_Tick(object sender, EventArgs e)
