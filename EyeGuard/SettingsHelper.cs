@@ -1,11 +1,27 @@
+using System;
+
 namespace EyeGuard
 {
     public static class SettingsHelper
     {
+        public static event EventHandler WorkingMinutesChanged;
+
+        private static void OnWorkingMinutesChanged()
+        {
+            WorkingMinutesChanged?.Invoke(null, EventArgs.Empty);
+        }
+
         public static int WorkingMinutes
         {
             get { return Properties.Settings.Default.workingMinutes; }
-            set { Properties.Settings.Default.workingMinutes = value; }
+            set
+            {
+                if (Properties.Settings.Default.workingMinutes != value)
+                {
+                    Properties.Settings.Default.workingMinutes = value;
+                    OnWorkingMinutesChanged();
+                }
+            }
         }
 
         public static int RelaxMinutes

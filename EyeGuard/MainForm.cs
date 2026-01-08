@@ -35,6 +35,7 @@ namespace EyeGuard
 		public MainForm()
 		{
 			InitializeComponent();
+			SettingsHelper.WorkingMinutesChanged += SettingsChanged;
 		}
 
 		private void MainForm_Load(object sender, EventArgs e)
@@ -301,9 +302,29 @@ namespace EyeGuard
 			}
 		}
 
+		private void SettingsChanged(object sender, EventArgs e)
+		{
+			// 重置定时器，时间取当前剩余时间和新设置的最小值
+			if (!disableFlag && notifyTimer.Enabled)
+			{
+				// 获取当前定时器剩余时间（毫秒）
+				int remainingTime = notifyTimer.Interval - (notifyTimer.Enabled ? 0 : notifyTimer.Interval);
+
+				// 获取新的工作间隔时间
+				int newInterval = SettingsHelper.WorkingMilliseconds;
+
+				// 设置为两者中的较小值
+				int newIntervalWithMin = Math.Min(remainingTime, newInterval);
+
+				// 重新启用定时器
+				EnableNotifyTimer(newIntervalWithMin);
+			}
+		}
+
 		protected override void OnFormClosed(FormClosedEventArgs e)
 		{
 			base.OnFormClosed(e);
+			SettingsHelper.WorkingMinutesChanged -= SettingsChanged;
 			notifyTimer.Dispose();
 			forceRelaxTimer.Dispose();
 			statsTimer.Dispose();
