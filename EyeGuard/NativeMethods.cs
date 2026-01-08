@@ -6,7 +6,7 @@ namespace EyeGuard
     internal static class NativeMethods
     {
         [DllImport("user32.dll")]
-        internal static extern bool BlockInput(bool block);
+        internal static extern bool SetProcessDPIAware();
 
         [DllImport("user32.dll", SetLastError = true)]
         internal static extern IntPtr FindWindow(string lpClassName, string lpWindowName);
