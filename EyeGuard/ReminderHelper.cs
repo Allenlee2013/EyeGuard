@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.Serialization.Formatters.Binary;
+using System.Timers;
 
 namespace EyeGuard
 {
@@ -14,6 +15,8 @@ namespace EyeGuard
             "EyeGuard",
             "reminders.dat");
 
+        public static event EventHandler<ReminderItem> ReminderDue;
+
         public static List<ReminderItem> Reminders
         {
             get
@@ -21,8 +24,57 @@ namespace EyeGuard
                 if (_reminders == null)
                 {
                     LoadReminders();
+                    ScheduleReminders();
                 }
                 return _reminders;
+            }
+        }
+
+        private static Timer _scheduleTimer;
+        private static readonly object _scheduleLock = new object();
+
+        private static void ScheduleReminders()
+        {
+            lock (_scheduleLock)
+            {
+                // 清除现有定时器
+                if (_scheduleTimer != null)
+                {
+                    _scheduleTimer.Stop();
+                    _scheduleTimer.Dispose();
+                    _scheduleTimer = null;
+                }
+
+                // 找到最近的未到期提醒
+                var nextReminder = _reminders
+                    .Where(r => r.IsEnabled && r.RemindTime > DateTime.Now)
+                    .OrderBy(r => r.RemindTime)
+                    .FirstOrDefault();
+
+                if (nextReminder != null)
+                {
+                    var delay = (int)(nextReminder.RemindTime - DateTime.Now).TotalMilliseconds;
+                    if (delay > 0)
+                    {
+                        _scheduleTimer = new Timer(delay);
+                        _scheduleTimer.AutoReset = false;
+                        _scheduleTimer.Elapsed += (s, e) =>
+                        {
+                            var dueReminders = GetDueReminders();
+                            if (dueReminders.Count > 0)
+                            {
+                                foreach (var reminder in dueReminders)
+                                {
+                                    ReminderDue?.Invoke(null, reminder);
+                                    MarkReminderAsTriggered(reminder);
+                                }
+                            }
+                            // 重新调度下一个提醒
+                            ScheduleReminders();
+                        };
+                        _scheduleTimer.Start();
+                    }
+                }
             }
         }
 
@@ -73,18 +125,24 @@ namespace EyeGuard
         public static void AddReminder(ReminderItem reminder)
         {
             Reminders.Add(reminder);
-            SaveReminders();
+            PersistAndSchedule();
         }
 
         public static void RemoveReminder(ReminderItem reminder)
         {
             Reminders.Remove(reminder);
-            SaveReminders();
+            PersistAndSchedule();
         }
 
         public static void UpdateReminder(ReminderItem reminder)
         {
+            PersistAndSchedule();
+        }
+
+        private static void PersistAndSchedule()
+        {
             SaveReminders();
+            ScheduleReminders();
         }
 
         public static List<ReminderItem> GetDueReminders()
@@ -96,15 +154,6 @@ namespace EyeGuard
         public static void MarkReminderAsTriggered(ReminderItem reminder)
         {
             reminder.IsEnabled = false;
-            SaveReminders();
-        }
-
-        public static void MarkRemindersAsShown(List<ReminderItem> reminders)
-        {
-            foreach (var reminder in reminders)
-            {
-                reminder.IsEnabled = false;
-            }
             SaveReminders();
         }
 

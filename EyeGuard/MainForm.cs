@@ -11,7 +11,6 @@ namespace EyeGuard
 		private Timer eyeGuardNotifyTimer;
 		private Timer relaxCountdownTimer;
 		private Timer statsTimer;
-		private Timer reminderCheckTimer;
 		private TimeSpan todayWorkTime;
 		private TimeSpan todayRelaxTime;
 		private DateTime lastStatsDate;
@@ -29,6 +28,7 @@ namespace EyeGuard
 		{
 			InitializeComponent();
 			SettingsHelper.WorkingMinutesChanged += SettingsChanged;
+			ReminderHelper.ReminderDue += OnReminderDue;
 		}
 
 		private void MainForm_Load(object sender, EventArgs e)
@@ -52,11 +52,6 @@ namespace EyeGuard
 			statsTimer.Tick += new EventHandler(StatsTimer_Tick);
 			statsTimer.Start();
 			lastStatsDate = DateTime.Now.Date;
-
-			reminderCheckTimer = new Timer();
-			reminderCheckTimer.Interval = 5000;
-			reminderCheckTimer.Tick += new EventHandler(ReminderCheckTimer_Tick);
-			reminderCheckTimer.Start();
 		}
 
 		private void SetPauseResumeButtonText()
@@ -79,7 +74,6 @@ namespace EyeGuard
 			using (var settingForm = new SettingForm() { StartPosition = FormStartPosition.CenterParent })
 			{
 				settingForm.ShowDialog(this);
-				settingForm.Close();
 			}
 		}
 
@@ -97,7 +91,6 @@ namespace EyeGuard
 			using (var aboutForm = new AboutForm { StartPosition = FormStartPosition.CenterParent })
 			{
 				aboutForm.ShowDialog(this);
-				aboutForm.Close();
 			}
 		}
 
@@ -323,25 +316,15 @@ namespace EyeGuard
 		{
 			base.OnFormClosed(e);
 			SettingsHelper.WorkingMinutesChanged -= SettingsChanged;
+			ReminderHelper.ReminderDue -= OnReminderDue;
 			eyeGuardNotifyTimer.Dispose();
 			relaxCountdownTimer.Dispose();
 			statsTimer.Dispose();
-			reminderCheckTimer.Dispose();
 		}
 
-		private void ReminderCheckTimer_Tick(object sender, EventArgs e)
+		private void OnReminderDue(object sender, ReminderItem reminder)
 		{
-			var dueReminders = ReminderHelper.GetDueReminders();
-			if (dueReminders.Count > 0)
-			{
-				// 立即标记所有到期提醒为已显示，避免重复弹出
-				ReminderHelper.MarkRemindersAsShown(dueReminders);
-
-				foreach (var reminder in dueReminders)
-				{
-					ShowReminderNotification(reminder);
-				}
-			}
+			ShowReminderNotification(reminder);
 		}
 
 		private void ShowReminderNotification(ReminderItem reminder)
@@ -362,7 +345,6 @@ namespace EyeGuard
 			using (var reminderForm = new ReminderForm() { StartPosition = FormStartPosition.CenterScreen })
 			{
 				reminderForm.ShowDialog(this);
-				reminderForm.Close();
 			}
 		}
 	}
