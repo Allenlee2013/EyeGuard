@@ -7,9 +7,9 @@ namespace EyeGuard
 	public partial class MainForm : Form
 	{
 		private static readonly CustomMessageBox.CustomMessageBoxIcon IconQuestion = CustomMessageBox.CustomMessageBoxIcon.Question;
-		private bool disableFlag;
-		private Timer notifyTimer;
-		private Timer forceRelaxTimer;
+		private bool isEyeGuardPaused;
+		private Timer eyeGuardNotifyTimer;
+		private Timer relaxCountdownTimer;
 		private Timer statsTimer;
 		private Timer reminderCheckTimer;
 		private TimeSpan todayWorkTime;
@@ -25,13 +25,6 @@ namespace EyeGuard
 		private const string MsgRestPromptContentFormat = "{0}秒后自动休息？\r\n（是）我知道了；（否）延后{1}秒";
 		private const int ForceRelaxSeconds = 20;
 
-		private static readonly string[] disableBtnTexts = {TextPause, TextResume};
-
-		private bool ForceRelaxFlag
-		{
-			get { return SettingsHelper.ForceRelaxFlag; }
-		}
-
 		public MainForm()
 		{
 			InitializeComponent();
@@ -40,19 +33,19 @@ namespace EyeGuard
 
 		private void MainForm_Load(object sender, EventArgs e)
 		{
-			disableFlag = false;
-			SetDisableBtnText();
+			isEyeGuardPaused = false;
+			SetPauseResumeButtonText();
 			SetToggleMenuItemText();
 
-			// start the notify timer
-			notifyTimer = new Timer();
-			notifyTimer.Tick += new EventHandler(TimerEventProcessor);
-			EnableNotifyTimer(SettingsHelper.WorkingMilliseconds);
+			// start the eye guard notify timer
+			eyeGuardNotifyTimer = new Timer();
+			eyeGuardNotifyTimer.Tick += new EventHandler(TimerEventProcessor);
+			StartEyeGuardNotifyTimer(SettingsHelper.WorkingMilliseconds);
 
-			forceRelaxTimer = new Timer();
-			forceRelaxTimer.Tick += new EventHandler(ForceRelaxEventProcessor);
-			forceRelaxTimer.Interval = TimeHelper.SecondsToMilliseconds(ForceRelaxSeconds);
-			forceRelaxTimer.Enabled = false;
+			relaxCountdownTimer = new Timer();
+			relaxCountdownTimer.Tick += new EventHandler(ForceRelaxEventProcessor);
+			relaxCountdownTimer.Interval = TimeHelper.SecondsToMilliseconds(ForceRelaxSeconds);
+			relaxCountdownTimer.Enabled = false;
 
 			statsTimer = new Timer();
 			statsTimer.Interval = 1000;
@@ -66,20 +59,19 @@ namespace EyeGuard
 			reminderCheckTimer.Start();
 		}
 
-		private void SetDisableBtnText()
+		private void SetPauseResumeButtonText()
 		{
-			DisableButton.Text = GetDisableBtnText();
+			PauseResumeButton.Text = GetPauseResumeButtonText();
 		}
 
 		private void SetToggleMenuItemText()
 		{
-			MenuItem_Toggle.Text = GetDisableBtnText();
+			MenuItem_Toggle.Text = GetPauseResumeButtonText();
 		}
 
-		private string GetDisableBtnText()
+		private string GetPauseResumeButtonText()
 		{
-			var idx = Convert.ToInt16(disableFlag);
-			return disableBtnTexts[idx];
+			return isEyeGuardPaused ? TextResume : TextPause;
 		}
 
 		private void SettingButton_Click(object sender, EventArgs e)
@@ -109,48 +101,48 @@ namespace EyeGuard
 			}
 		}
 
-		private void DisableButton_Click(object sender, EventArgs e)
+		private void PauseResumeButton_Click(object sender, EventArgs e)
 		{
-			var disableBtnText = GetDisableBtnText();
-			if (CustomMessageBox.Show(this, string.Format(MsgToggleQuestionFormat, disableBtnText), MsgToggleTitle,
+			var pauseResumeBtnText = GetPauseResumeButtonText();
+			if (CustomMessageBox.Show(this, string.Format(MsgToggleQuestionFormat, pauseResumeBtnText), MsgToggleTitle,
 				MessageBoxButtons.YesNo, IconQuestion) == DialogResult.Yes)
 			{
-				ToggleDisableBtn();
+				TogglePauseResume();
 			}
 		}
 
-		private void EnableNotifyTimer(int interval)
+		private void StartEyeGuardNotifyTimer(int interval)
 		{
-			notifyTimer.Interval = interval;
-			notifyTimer.Enabled = true;
+			eyeGuardNotifyTimer.Interval = interval;
+			eyeGuardNotifyTimer.Enabled = true;
 		}
 
-		private void DisableNotifyTimer()
+		private void StopEyeGuardTimers()
 		{
-			notifyTimer.Stop();
-			forceRelaxTimer.Stop();
+			eyeGuardNotifyTimer.Stop();
+			relaxCountdownTimer.Stop();
 		}
 
-		private void ToggleDisableBtn()
+		private void TogglePauseResume()
 		{
-			disableFlag = !disableFlag;
-			SetDisableBtnText();
+			isEyeGuardPaused = !isEyeGuardPaused;
+			SetPauseResumeButtonText();
 			SetToggleMenuItemText();
 			ToggleIcon();
 
-			if (disableFlag)
+			if (isEyeGuardPaused)
 			{
-				DisableNotifyTimer();
+				StopEyeGuardTimers();
 			}
 			else
 			{
-				EnableNotifyTimer(SettingsHelper.WorkingMilliseconds);
+				StartEyeGuardNotifyTimer(SettingsHelper.WorkingMilliseconds);
 			}
 		}
 
 		private void ToggleIcon()
 		{
-			if (disableFlag)
+			if (isEyeGuardPaused)
 			{
 				this.EyeGuardIcon.Icon = Properties.Resources.EyeGuard_gray;
 			} else
@@ -161,26 +153,26 @@ namespace EyeGuard
 
 		private void TimerEventProcessor(object sender, EventArgs e)
 		{
-			DisableNotifyTimer();
+			StopEyeGuardTimers();
 
-			if (disableFlag)
+			if (isEyeGuardPaused)
 			{
 				return;
 			}
 
-			if (ForceRelaxFlag) {
+			if (SettingsHelper.ForceRelaxFlag) {
 				RelaxRightNow();
 			} else {
-				forceRelaxTimer.Start();
+				relaxCountdownTimer.Start();
 
 				var title = MsgRestPromptTitle;
 				var content = string.Format(MsgRestPromptContentFormat, ForceRelaxSeconds, SettingsHelper.DelayRelaxSeconds);
 				if (CustomMessageBox.Show(this, content, title, MessageBoxButtons.YesNo, IconQuestion) == DialogResult.No)
 				{
-					if (forceRelaxTimer.Enabled)
+					if (relaxCountdownTimer.Enabled)
 					{
-						EnableNotifyTimer(SettingsHelper.DelayRelaxMilliseconds);
-						forceRelaxTimer.Stop();
+						StartEyeGuardNotifyTimer(SettingsHelper.DelayRelaxMilliseconds);
+						relaxCountdownTimer.Stop();
 					}
 				}
 			}
@@ -188,7 +180,7 @@ namespace EyeGuard
 
 		private void ForceRelaxEventProcessor(object sender, EventArgs e)
 		{
-			forceRelaxTimer.Stop();
+			relaxCountdownTimer.Stop();
 
 			IntPtr ptr = NativeMethods.FindWindow(null, MsgRestPromptTitle);
 			if (ptr != IntPtr.Zero)
@@ -209,7 +201,7 @@ namespace EyeGuard
 				lastStatsDate = now.Date;
 			}
 
-			if (!disableFlag)
+			if (!isEyeGuardPaused)
 			{
 				if (NotifyForm.IsResting)
 				{
@@ -226,12 +218,12 @@ namespace EyeGuard
 
 		private void RelaxRightNow()
 		{
-			DisableNotifyTimer();
-			ShowNotifyForm();
-			EnableNotifyTimer(SettingsHelper.WorkingMilliseconds + SettingsHelper.RelaxMilliseconds);
+			StopEyeGuardTimers();
+			ShowRelaxForm();
+			StartEyeGuardNotifyTimer(SettingsHelper.WorkingMilliseconds + SettingsHelper.RelaxMilliseconds);
 		}
 
-		private void ShowNotifyForm()
+		private void ShowRelaxForm()
 		{
 			var screens = Screen.AllScreens;
 			foreach (var screen in screens)
@@ -290,7 +282,7 @@ namespace EyeGuard
 
 		private void MenuItem_Toggle_Click(object sender, EventArgs e)
 		{
-			DisableButton_Click(sender, e);
+			PauseResumeButton_Click(sender, e);
 		}
 
 		private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
@@ -305,10 +297,10 @@ namespace EyeGuard
 		private void SettingsChanged(object sender, EventArgs e)
 		{
 			// 重置定时器，时间取当前剩余时间和新设置的最小值
-			if (!disableFlag && notifyTimer.Enabled)
+			if (!isEyeGuardPaused && eyeGuardNotifyTimer.Enabled)
 			{
 				// 获取当前定时器剩余时间（毫秒）
-				int remainingTime = notifyTimer.Interval - (notifyTimer.Enabled ? 0 : notifyTimer.Interval);
+				int remainingTime = eyeGuardNotifyTimer.Interval - (eyeGuardNotifyTimer.Enabled ? 0 : eyeGuardNotifyTimer.Interval);
 
 				// 获取新的工作间隔时间
 				int newInterval = SettingsHelper.WorkingMilliseconds;
@@ -317,7 +309,7 @@ namespace EyeGuard
 				int newIntervalWithMin = Math.Min(remainingTime, newInterval);
 
 				// 重新启用定时器
-				EnableNotifyTimer(newIntervalWithMin);
+				StartEyeGuardNotifyTimer(newIntervalWithMin);
 			}
 		}
 
@@ -325,8 +317,8 @@ namespace EyeGuard
 		{
 			base.OnFormClosed(e);
 			SettingsHelper.WorkingMinutesChanged -= SettingsChanged;
-			notifyTimer.Dispose();
-			forceRelaxTimer.Dispose();
+			eyeGuardNotifyTimer.Dispose();
+			relaxCountdownTimer.Dispose();
 			statsTimer.Dispose();
 			reminderCheckTimer.Dispose();
 		}

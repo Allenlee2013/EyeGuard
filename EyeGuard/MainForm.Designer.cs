@@ -28,11 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
-			this.components = new System.ComponentModel.Container();
-			this.ReminderButton = new System.Windows.Forms.Button();
-			this.RelaxButton = new System.Windows.Forms.Button();
-			this.DisableButton = new System.Windows.Forms.Button();
-			this.SettingButton = new System.Windows.Forms.Button();
+		this.components = new System.ComponentModel.Container();
+		this.ReminderButton = new System.Windows.Forms.Button();
+		this.RelaxButton = new System.Windows.Forms.Button();
+		this.PauseResumeButton = new System.Windows.Forms.Button();
+		this.SettingButton = new System.Windows.Forms.Button();
 			this.AboutButton = new System.Windows.Forms.Button();
 			this.EyeGuardIcon = new System.Windows.Forms.NotifyIcon(this.components);
 			this.lblWorkTime = new System.Windows.Forms.Label();
@@ -75,19 +75,19 @@
 			this.RelaxButton.UseVisualStyleBackColor = false;
 			this.RelaxButton.Click += new System.EventHandler(this.RelaxButton_Click);
 			// 
-			// DisableButton
-			// 
-			this.DisableButton.BackColor = System.Drawing.Color.Transparent;
-			this.DisableButton.FlatAppearance.BorderSize = 0;
-			this.DisableButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.DisableButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.DisableButton.Location = new System.Drawing.Point(676, 70);
-			this.DisableButton.Name = "DisableButton";
-			this.DisableButton.Size = new System.Drawing.Size(37, 23);
-			this.DisableButton.TabIndex = 2;
-			this.DisableButton.Text = "暂停";
-			this.DisableButton.UseVisualStyleBackColor = false;
-			this.DisableButton.Click += new System.EventHandler(this.DisableButton_Click);
+			// PauseResumeButton
+			//
+			this.PauseResumeButton.BackColor = System.Drawing.Color.Transparent;
+			this.PauseResumeButton.FlatAppearance.BorderSize = 0;
+			this.PauseResumeButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.PauseResumeButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.PauseResumeButton.Location = new System.Drawing.Point(676, 70);
+			this.PauseResumeButton.Name = "PauseResumeButton";
+			this.PauseResumeButton.Size = new System.Drawing.Size(37, 23);
+			this.PauseResumeButton.TabIndex = 2;
+			this.PauseResumeButton.Text = "暂停";
+			this.PauseResumeButton.UseVisualStyleBackColor = false;
+			this.PauseResumeButton.Click += new System.EventHandler(this.PauseResumeButton_Click);
 			// 
 			// SettingButton
 			// 
@@ -210,7 +210,7 @@
 			this.ClientSize = new System.Drawing.Size(725, 900);
 			this.Controls.Add(this.AboutButton);
 			this.Controls.Add(this.SettingButton);
-			this.Controls.Add(this.DisableButton);
+			this.Controls.Add(this.PauseResumeButton);
 			this.Controls.Add(this.RelaxButton);
 			this.Controls.Add(this.ReminderButton);
 			this.Controls.Add(this.lblRelaxTime);
@@ -237,7 +237,7 @@
         #endregion
         private System.Windows.Forms.Button SettingButton;
         private System.Windows.Forms.Button RelaxButton;
-        private System.Windows.Forms.Button DisableButton;
+        private System.Windows.Forms.Button PauseResumeButton;
         private System.Windows.Forms.Button AboutButton;
         private System.Windows.Forms.Button ReminderButton;
 		private System.Windows.Forms.NotifyIcon EyeGuardIcon;
