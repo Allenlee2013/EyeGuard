@@ -20,9 +20,10 @@ namespace EyeGuard
 			relaxMinutesComboBox.Text = SettingsHelper.RelaxMinutes.ToString();
 			dailyLimitHoursComboBox.Text = SettingsHelper.DailyLimitHours.ToString();
 			delayRelaxMinutesComboBox.Text = SettingsHelper.DelayRelaxMinutes.ToString();
-			
+
 			forceRelaxCheckBox.Checked = SettingsHelper.ForceRelaxFlag;
 			StartupCheckBox.Checked = IsSetStartUp();
+			resetStatsTimePicker.Value = DateTime.Today.AddHours(SettingsHelper.ResetStatsHour).AddMinutes(SettingsHelper.ResetStatsMinute);
 		}
 
 		private void SaveButton_Click(object sender, EventArgs e)
@@ -37,12 +38,16 @@ namespace EyeGuard
             }
 
             var forceRestFlag = Convert.ToBoolean(forceRelaxCheckBox.Checked);
+            var resetStatsHour = resetStatsTimePicker.Value.Hour;
+            var resetStatsMinute = resetStatsTimePicker.Value.Minute;
 
 			SettingsHelper.WorkingMinutes = workingMinutes;
 			SettingsHelper.RelaxMinutes = relaxMinutes;
 			SettingsHelper.DailyLimitHours = dailyLimitHours;
 			SettingsHelper.DelayRelaxMinutes = delayRelaxMinutes;
 			SettingsHelper.ForceRelaxFlag = forceRestFlag;
+			SettingsHelper.ResetStatsHour = resetStatsHour;
+			SettingsHelper.ResetStatsMinute = resetStatsMinute;
 			SettingsHelper.Save();
 
 			this.Close();

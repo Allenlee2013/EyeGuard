@@ -82,5 +82,29 @@ namespace EyeGuard.Properties {
                 this["forceRestFlag"] = value;
             }
         }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int resetStatsHour {
+            get {
+                return ((int)(this["resetStatsHour"]));
+            }
+            set {
+                this["resetStatsHour"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int resetStatsMinute {
+            get {
+                return ((int)(this["resetStatsMinute"]));
+            }
+            set {
+                this["resetStatsMinute"] = value;
+            }
+        }
     }
 }

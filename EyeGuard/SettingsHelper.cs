@@ -48,6 +48,18 @@ namespace EyeGuard
             set { Properties.Settings.Default.forceRestFlag = value; }
         }
 
+        public static int ResetStatsHour
+        {
+            get { return Properties.Settings.Default.resetStatsHour; }
+            set { Properties.Settings.Default.resetStatsHour = value; }
+        }
+
+        public static int ResetStatsMinute
+        {
+            get { return Properties.Settings.Default.resetStatsMinute; }
+            set { Properties.Settings.Default.resetStatsMinute = value; }
+        }
+
         public static int WorkingSeconds
         {
             get { return TimeHelper.MinutesToSeconds(WorkingMinutes); }

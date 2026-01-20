@@ -51,7 +51,18 @@ namespace EyeGuard
 			statsTimer.Interval = 1000;
 			statsTimer.Tick += new EventHandler(StatsTimer_Tick);
 			statsTimer.Start();
-			lastStatsDate = DateTime.Now.Date;
+			// 初始化lastStatsDate为今天的重置时间
+			var now = DateTime.Now;
+			var resetHour = SettingsHelper.ResetStatsHour;
+			var resetMinute = SettingsHelper.ResetStatsMinute;
+			if (now.Hour < resetHour || (now.Hour == resetHour && now.Minute < resetMinute))
+			{
+				lastStatsDate = now.Date.AddDays(-1).AddHours(resetHour).AddMinutes(resetMinute);
+			}
+			else
+			{
+				lastStatsDate = now.Date.AddHours(resetHour).AddMinutes(resetMinute);
+			}
 		}
 
 		private void SetPauseResumeButtonText()
@@ -193,11 +204,28 @@ namespace EyeGuard
 		private void StatsTimer_Tick(object sender, EventArgs e)
 		{
 			var now = DateTime.Now;
-			if (now.Date != lastStatsDate)
+			var resetHour = SettingsHelper.ResetStatsHour;
+			var resetMinute = SettingsHelper.ResetStatsMinute;
+
+			// 计算上一次重置日期
+			// 如果当前时间小于重置时间，则上一次重置是昨天的重置时间
+			// 如果当前时间大于等于重置时间，则上一次重置是今天的重置时间
+			DateTime lastResetDate;
+			if (now.Hour < resetHour || (now.Hour == resetHour && now.Minute < resetMinute))
+			{
+				lastResetDate = now.Date.AddDays(-1).AddHours(resetHour).AddMinutes(resetMinute);
+			}
+			else
+			{
+				lastResetDate = now.Date.AddHours(resetHour).AddMinutes(resetMinute);
+			}
+
+			// 如果上一次重置时间与记录的不一致，则重置统计
+			if (lastStatsDate != lastResetDate)
 			{
 				todayWorkTime = TimeSpan.Zero;
 				todayRelaxTime = TimeSpan.Zero;
-				lastStatsDate = now.Date;
+				lastStatsDate = lastResetDate;
 			}
 
 			if (!isEyeGuardPaused)
