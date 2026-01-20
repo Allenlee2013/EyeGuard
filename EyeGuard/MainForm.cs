@@ -347,5 +347,17 @@ namespace EyeGuard
 				reminderForm.ShowDialog(this);
 			}
 		}
+
+		private void ResetStatsButton_Click(object sender, EventArgs e)
+		{
+			if (CustomMessageBox.Show(this, "确定要重置今日工作、休息时长吗？", "确认重置",
+				MessageBoxButtons.YesNo, IconQuestion) == DialogResult.Yes)
+			{
+				todayWorkTime = TimeSpan.Zero;
+				todayRelaxTime = TimeSpan.Zero;
+				lblWorkTime.Text = $"今日工作：{todayWorkTime.Hours}小时{todayWorkTime.Minutes}分{todayWorkTime.Seconds}秒";
+				lblRelaxTime.Text = $"今日休息：{todayRelaxTime.Hours}小时{todayRelaxTime.Minutes}分{todayRelaxTime.Seconds}秒";
+			}
+		}
 	}
 }

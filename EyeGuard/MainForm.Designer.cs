@@ -34,6 +34,7 @@
 		this.PauseResumeButton = new System.Windows.Forms.Button();
 		this.SettingButton = new System.Windows.Forms.Button();
 			this.AboutButton = new System.Windows.Forms.Button();
+			this.ResetStatsButton = new System.Windows.Forms.Button();
 			this.EyeGuardIcon = new System.Windows.Forms.NotifyIcon(this.components);
 			this.lblWorkTime = new System.Windows.Forms.Label();
 			this.lblRelaxTime = new System.Windows.Forms.Label();
@@ -88,6 +89,20 @@
 			this.PauseResumeButton.Text = "暂停";
 			this.PauseResumeButton.UseVisualStyleBackColor = false;
 			this.PauseResumeButton.Click += new System.EventHandler(this.PauseResumeButton_Click);
+			//
+			// ResetStatsButton
+			//
+			this.ResetStatsButton.BackColor = System.Drawing.Color.Transparent;
+			this.ResetStatsButton.FlatAppearance.BorderSize = 0;
+			this.ResetStatsButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.ResetStatsButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.ResetStatsButton.Location = new System.Drawing.Point(676, 99);
+			this.ResetStatsButton.Name = "ResetStatsButton";
+			this.ResetStatsButton.Size = new System.Drawing.Size(37, 23);
+			this.ResetStatsButton.TabIndex = 3;
+			this.ResetStatsButton.Text = "重置";
+			this.ResetStatsButton.UseVisualStyleBackColor = false;
+			this.ResetStatsButton.Click += new System.EventHandler(this.ResetStatsButton_Click);
 			// 
 			// SettingButton
 			// 
@@ -95,10 +110,10 @@
 			this.SettingButton.FlatAppearance.BorderSize = 0;
 			this.SettingButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.SettingButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.SettingButton.Location = new System.Drawing.Point(676, 99);
+			this.SettingButton.Location = new System.Drawing.Point(676, 128);
 			this.SettingButton.Name = "SettingButton";
 			this.SettingButton.Size = new System.Drawing.Size(37, 23);
-			this.SettingButton.TabIndex = 3;
+			this.SettingButton.TabIndex = 4;
 			this.SettingButton.Text = "设置";
 			this.SettingButton.UseVisualStyleBackColor = false;
 			this.SettingButton.Click += new System.EventHandler(this.SettingButton_Click);
@@ -109,10 +124,10 @@
 			this.AboutButton.FlatAppearance.BorderSize = 0;
 			this.AboutButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.AboutButton.Font = new System.Drawing.Font("幼圆", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.AboutButton.Location = new System.Drawing.Point(676, 128);
+			this.AboutButton.Location = new System.Drawing.Point(676, 157);
 			this.AboutButton.Name = "AboutButton";
 			this.AboutButton.Size = new System.Drawing.Size(37, 23);
-			this.AboutButton.TabIndex = 4;
+			this.AboutButton.TabIndex = 5;
 			this.AboutButton.Text = "关于";
 			this.AboutButton.UseVisualStyleBackColor = false;
 			this.AboutButton.Click += new System.EventHandler(this.AboutButton_Click);
@@ -208,6 +223,7 @@
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackgroundImage = global::EyeGuard.Properties.Resources.go_ahead;
 			this.ClientSize = new System.Drawing.Size(725, 900);
+			this.Controls.Add(this.ResetStatsButton);
 			this.Controls.Add(this.AboutButton);
 			this.Controls.Add(this.SettingButton);
 			this.Controls.Add(this.PauseResumeButton);
@@ -239,6 +255,7 @@
         private System.Windows.Forms.Button RelaxButton;
         private System.Windows.Forms.Button PauseResumeButton;
         private System.Windows.Forms.Button AboutButton;
+        private System.Windows.Forms.Button ResetStatsButton;
         private System.Windows.Forms.Button ReminderButton;
 		private System.Windows.Forms.NotifyIcon EyeGuardIcon;
 		private System.Windows.Forms.ContextMenuStrip IconContextMenuStrip;
